@@ -8,12 +8,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-[hidden]{display:none!important}
 :root{
-  --bg:#07090d; --bg2:#0b0f15; --panel:rgba(255,255,255,.035); --panel2:rgba(255,255,255,.055);
+  --bg:#07090d; --panel:rgba(255,255,255,.035); --panel2:rgba(255,255,255,.055);
   --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
   --text:#e6ecf5; --muted:#8792a6; --dim:#5d6779;
-  --a:#4cc9ff; --b:#c9a3ff; --ok:#5eead4; --warn:#ffb347; --bad:#ff6b6b;
+  --a:#4cc9ff; --b:#c9a3ff; --ok:#5eead4; --warn:#ffb347; --bad:#ff6b6b; --lime:#8cf05a;
   --rail:236px; --r:14px;
   --disp:'Space Grotesk',system-ui,sans-serif;
   --body:'Inter',system-ui,sans-serif;
@@ -21,64 +20,30 @@
 }
 *{box-sizing:border-box}
 html,body{height:100%}
-body{
-  margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:14px;line-height:1.5;
-  -webkit-font-smoothing:antialiased;overflow:hidden;
-}
-body:before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:
-    radial-gradient(900px 520px at 12% -8%,rgba(76,201,255,.13),transparent 62%),
-    radial-gradient(760px 480px at 92% 4%,rgba(201,163,255,.10),transparent 60%),
-    radial-gradient(700px 600px at 60% 108%,rgba(94,234,212,.06),transparent 62%);
-}
-body:after{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(900px 520px at 12% -8%,rgba(76,201,255,.13),transparent 62%),radial-gradient(760px 480px at 92% 4%,rgba(201,163,255,.10),transparent 60%),radial-gradient(700px 600px at 60% 108%,rgba(94,234,212,.06),transparent 62%)}
 ::-webkit-scrollbar{width:11px;height:11px}
 ::-webkit-scrollbar-track{background:rgba(255,255,255,.03);border-radius:9px}
-::-webkit-scrollbar-thumb{
-  border-radius:9px;border:2px solid transparent;background-clip:padding-box;
-  background-image:linear-gradient(180deg,var(--a),var(--b));
-}
+::-webkit-scrollbar-thumb{border-radius:9px;border:2px solid transparent;background-clip:padding-box;background-image:linear-gradient(180deg,var(--a),var(--b))}
 ::-webkit-scrollbar-thumb:hover{background-image:none;background-color:var(--a);background-clip:border-box}
 ::-webkit-scrollbar-corner{background:transparent}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-a{color:var(--a)}
 h1,h2,h3{font-family:var(--disp);margin:0;letter-spacing:-.01em}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
-
-/* ---------- вход ---------- */
 #gate{position:relative;z-index:2;height:100%;display:grid;place-items:center;padding:24px}
-.gate-card{
-  width:min(430px,100%);border:1px solid var(--line);border-radius:20px;padding:30px;
-  background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
-  box-shadow:0 30px 90px rgba(0,0,0,.6);
-}
-.mark{
-  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
-  background:linear-gradient(140deg,var(--a),var(--b));color:#06121a;
-  font-family:var(--disp);font-weight:700;font-size:17px;letter-spacing:.02em;
-}
+.gate-card{width:min(430px,100%);border:1px solid var(--line);border-radius:20px;padding:30px;background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.015));box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.mark{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,var(--a),var(--b));color:#06121a;font-family:var(--disp);font-weight:700;font-size:17px}
 .gate-card h1{font-size:23px;margin:18px 0 5px}
 .gate-card p{margin:0 0 22px;color:var(--muted);font-size:13px}
 .field{display:block;margin-bottom:14px}
 .field span{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--dim);margin-bottom:6px}
-.inp{
-  width:100%;padding:11px 13px;border-radius:11px;border:1px solid var(--line);
-  background:rgba(0,0,0,.34);transition:border-color .16s,box-shadow .16s;
-}
+.inp{width:100%;padding:11px 13px;border-radius:11px;border:1px solid var(--line);background:rgba(0,0,0,.34);transition:border-color .16s,box-shadow .16s}
 .inp:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 3px rgba(76,201,255,.14)}
 textarea.inp{resize:vertical;min-height:120px;font-family:var(--mono);font-size:12.5px;line-height:1.6}
-.check{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12.5px;margin:2px 0 18px;cursor:pointer}
-.check input{width:16px;height:16px;accent-color:var(--a)}
-.btn{
-  border:1px solid transparent;border-radius:11px;padding:10px 16px;font-weight:600;font-size:13.5px;
-  background:linear-gradient(140deg,var(--a),var(--b));color:#06121a;
-  transition:transform .12s,filter .16s,box-shadow .16s;
-}
+.check{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12.5px;cursor:pointer;user-select:none}
+.check input{width:16px;height:16px;accent-color:var(--a);cursor:pointer}
+.btn{border:1px solid transparent;border-radius:11px;padding:10px 16px;font-weight:600;font-size:13.5px;background:linear-gradient(140deg,var(--a),var(--b));color:#06121a;transition:transform .12s,filter .16s,box-shadow .16s}
 .btn:hover{filter:brightness(1.08);box-shadow:0 8px 24px rgba(76,201,255,.22)}
 .btn:active{transform:translateY(1px)}
 .btn:disabled{opacity:.45;cursor:default;box-shadow:none;filter:none}
@@ -89,83 +54,57 @@ textarea.inp{resize:vertical;min-height:120px;font-family:var(--mono);font-size:
 .btn.wide{width:100%}
 .btn.sm{padding:6px 11px;font-size:12.5px;border-radius:9px}
 .err{color:#ffb3b3;font-size:12.5px;min-height:18px;margin-top:10px}
-
-/* ---------- каркас ---------- */
 #app{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:var(--rail) 1fr}
-#rail{
-  border-right:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));
-  display:flex;flex-direction:column;min-height:0;
-}
+#rail{border-right:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));display:flex;flex-direction:column;min-height:0}
 .brand{display:flex;align-items:center;gap:11px;padding:18px 18px 16px}
 .brand .mark{width:36px;height:36px;border-radius:11px;font-size:14px}
 .brand b{font-family:var(--disp);font-size:15px;display:block;line-height:1.2}
 .brand small{color:var(--dim);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 nav{flex:1;overflow-y:auto;padding:6px 10px 14px}
-.nav-i{
-  display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:0;
-  padding:9px 11px;border-radius:10px;color:var(--muted);font-size:13.5px;position:relative;
-  transition:background .14s,color .14s;
-}
+.nav-i{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:0;padding:9px 11px;border-radius:10px;color:var(--muted);font-size:13.5px;position:relative;transition:background .14s,color .14s}
 .nav-i:hover{background:rgba(255,255,255,.05);color:var(--text)}
 .nav-i.on{background:linear-gradient(90deg,rgba(76,201,255,.16),rgba(201,163,255,.06));color:var(--text);font-weight:600}
 .nav-i.on:before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--a),var(--b))}
 .nav-i svg{flex:none;opacity:.9}
-.nav-i .cnt{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--dim)}
 .rail-foot{padding:12px 16px;border-top:1px solid var(--line);color:var(--dim);font-size:11.5px}
 main{display:flex;flex-direction:column;min-width:0;min-height:0}
-#top{
-  display:flex;align-items:center;gap:12px;padding:14px 22px;border-bottom:1px solid var(--line);
-  background:rgba(7,9,13,.7);backdrop-filter:blur(10px);flex:none;
-}
+#top{display:flex;align-items:center;gap:12px;padding:14px 22px;border-bottom:1px solid var(--line);background:rgba(7,9,13,.7);backdrop-filter:blur(10px);flex:none}
 #top h2{font-size:17px}
 #top .host{font-family:var(--mono);font-size:11.5px;color:var(--dim)}
 .sp{flex:1}
-.pill{
-  display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;
-  border:1px solid var(--line);font-size:12px;color:var(--muted);white-space:nowrap;
-}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--muted);white-space:nowrap}
 .pill b{font-family:var(--mono);color:var(--text)}
 .pill.ok{border-color:rgba(94,234,212,.4);color:var(--ok)}
 .pill.warn{border-color:rgba(255,179,71,.45);color:var(--warn)}
 .pill.bad{border-color:rgba(255,107,107,.45);color:#ffb3b3}
-.icon-btn{
-  width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:none;
-  display:grid;place-items:center;color:var(--muted);transition:.15s;
-}
+.icon-btn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:none;display:grid;place-items:center;color:var(--muted);transition:.15s}
 .icon-btn:hover{color:var(--text);border-color:var(--a);background:rgba(76,201,255,.08)}
 #view{flex:1;overflow-y:auto;padding:22px;min-height:0}
 .wrap{max-width:1240px;margin:0 auto}
-
-/* ---------- блоки ---------- */
 .grid{display:grid;gap:14px}
 .g-stats{grid-template-columns:repeat(auto-fit,minmax(196px,1fr))}
 .g-2{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
-.card{
-  border:1px solid var(--line);border-radius:var(--r);padding:17px 18px;
-  background:linear-gradient(160deg,var(--panel2),var(--panel));position:relative;overflow:hidden;
-}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:17px 18px;background:linear-gradient(160deg,var(--panel2),var(--panel));position:relative;overflow:hidden}
 .card.acc:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cc,var(--a))}
 .stat-l{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim)}
 .stat-v{font-family:var(--mono);font-size:30px;font-weight:600;line-height:1.1;margin-top:7px}
 .stat-s{font-size:12px;color:var(--muted);margin-top:5px}
-.sec-t{font-family:var(--disp);font-size:14px;margin:24px 0 11px;display:flex;align-items:center;gap:10px}
+.sec-t{font-family:var(--disp);font-size:14px;margin:24px 0 11px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .sec-t:first-child{margin-top:0}
-.sec-t .sp{flex:1}
 .hint{color:var(--muted);font-size:12.5px;line-height:1.55}
 .row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
 .row .field{margin:0;flex:1;min-width:130px}
 table{width:100%;border-collapse:collapse;font-size:13px}
-thead th{
-  position:sticky;top:0;background:#0c1017;text-align:left;padding:9px 11px;font-size:11px;
-  text-transform:uppercase;letter-spacing:.08em;color:var(--dim);border-bottom:1px solid var(--line);z-index:2;
-}
+thead th{position:sticky;top:0;background:#0c1017;text-align:left;padding:9px 11px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);border-bottom:1px solid var(--line);z-index:2}
 tbody td{padding:10px 11px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:middle}
 tbody tr{transition:background .12s}
 tbody tr:hover{background:rgba(76,201,255,.055)}
 tbody tr.click{cursor:pointer}
+tbody tr.sel{background:rgba(76,201,255,.10)}
 .tbl{border:1px solid var(--line);border-radius:var(--r);overflow:auto;max-height:60vh;background:rgba(0,0,0,.2)}
 .chip{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid var(--line)}
 .c-trial{color:var(--ok);border-color:rgba(94,234,212,.4)}
+.c-light{color:var(--lime);border-color:rgba(140,240,90,.4)}
 .c-standard{color:var(--a);border-color:rgba(76,201,255,.4)}
 .c-prime,.c-pro{color:var(--b);border-color:rgba(201,163,255,.4)}
 .c-coder{color:var(--warn);border-color:rgba(255,179,71,.4)}
@@ -180,10 +119,7 @@ tbody tr.click{cursor:pointer}
 .kv:last-child{border:0}
 .kv span{color:var(--muted)}
 .kv b{font-family:var(--mono);font-weight:600}
-.code-box{
-  font-family:var(--mono);font-size:13px;background:rgba(0,0,0,.4);border:1px solid var(--line);
-  border-radius:11px;padding:12px 14px;display:flex;align-items:center;gap:10px;margin-bottom:8px;
-}
+.code-box{font-family:var(--mono);font-size:13px;background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:11px;padding:12px 14px;display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .code-box b{flex:1;letter-spacing:.04em}
 .empty{padding:26px;text-align:center;color:var(--dim);font-size:13px}
 .bar{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}
@@ -191,33 +127,45 @@ tbody tr.click{cursor:pointer}
 .plans-grid{display:grid;gap:8px;margin-top:6px}
 .plan-check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);cursor:pointer}
 .plan-check input{width:16px;height:16px;accent-color:var(--a)}
-
-/* ---------- модалка и тосты ---------- */
+.bulk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);margin-bottom:10px}
+.bulk .cnt{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.bulk .cnt b{color:var(--a)}
+.rowcheck{width:17px;height:17px;accent-color:var(--a);cursor:pointer}
+.errbox{border:1px solid rgba(255,107,107,.45);background:rgba(255,107,107,.08);border-radius:12px;padding:12px 14px;font-size:12.5px;color:#ffd7d7;line-height:1.55;margin-top:12px}
+.errbox b{color:#ff9d9d}
+.errbox pre{margin:8px 0 0;padding:10px 12px;background:rgba(0,0,0,.4);border-radius:9px;font-family:var(--mono);font-size:11.5px;color:#e6ecf5;overflow:auto;max-height:180px;white-space:pre}
 #modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:22px;background:rgba(4,6,10,.72);backdrop-filter:blur(6px)}
-#modalCard{
-  width:min(660px,100%);max-height:86vh;overflow-y:auto;border:1px solid var(--line2);border-radius:18px;
-  padding:22px;background:linear-gradient(165deg,#121722,#0a0e14);box-shadow:0 30px 90px rgba(0,0,0,.7);
-}
+#modalCard{width:min(660px,100%);max-height:86vh;overflow-y:auto;border:1px solid var(--line2);border-radius:18px;padding:22px;background:linear-gradient(165deg,#121722,#0a0e14);box-shadow:0 30px 90px rgba(0,0,0,.7)}
 #modalCard h3{font-size:17px;margin-bottom:4px}
 #modalCard .hint{margin-bottom:16px}
 #toasts{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;gap:9px;align-items:flex-end}
-.toast{
-  border:1px solid var(--line2);border-radius:12px;padding:11px 15px;font-size:13px;max-width:380px;
-  background:linear-gradient(150deg,#141a26,#0b0f16);box-shadow:0 14px 40px rgba(0,0,0,.55);
-  animation:tin .26s cubic-bezier(.2,.9,.3,1);
-}
+.toast{border:1px solid var(--line2);border-radius:12px;padding:11px 15px;font-size:13px;max-width:380px;background:linear-gradient(150deg,#141a26,#0b0f16);box-shadow:0 14px 40px rgba(0,0,0,.55);animation:tin .26s cubic-bezier(.2,.9,.3,1)}
 .toast.ok{border-color:rgba(94,234,212,.45)}
 .toast.bad{border-color:rgba(255,107,107,.5)}
 @keyframes tin{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 .spin{width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.2);border-top-color:var(--a);animation:sp .7s linear infinite;display:inline-block}
 @keyframes sp{to{transform:rotate(360deg)}}
-@media(max-width:900px){
-  #app{grid-template-columns:1fr}
-  #rail{position:fixed;left:0;top:0;bottom:0;width:var(--rail);z-index:40;transform:translateX(-100%);transition:transform .22s}
-  #rail.open{transform:none}
-  #menuBtn{display:grid!important}
-}
 #menuBtn{display:none}
+@media(max-width:900px){
+  body{overflow:auto}
+  #app{grid-template-columns:1fr;height:auto}
+  #rail{position:sticky;top:0;z-index:20;width:100%;flex-direction:row;align-items:center;gap:6px;padding:8px 10px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .brand{padding:0;margin-right:4px}
+  .brand div:last-child{display:none}
+  nav{display:flex;gap:4px;overflow-x:auto;padding:0}
+  .nav-i{flex:none;padding:7px 10px;font-size:12.5px}
+  .rail-foot{display:none}
+  #top{padding:10px 14px;flex-wrap:wrap;gap:8px}
+  #view{padding:14px;overflow:visible}
+  .grid,.g-stats,.g-2{grid-template-columns:1fr;gap:10px}
+  .row{flex-direction:column;align-items:stretch}
+  .row .field{min-width:0;width:100%}
+  .tbl{max-height:none;overflow-x:auto}
+  table{font-size:12px;min-width:640px}
+  .inp{font-size:16px}
+  #modal{padding:10px;align-items:flex-end}
+  #modalCard{width:100%;max-height:92vh;border-radius:18px 18px 0 0}
+}
 </style>
 </head>
 <body>
@@ -233,7 +181,7 @@ tbody tr.click{cursor:pointer}
     <label class="field"><span>ADMIN_PASSWORD</span>
       <input class="inp" id="gPass" type="password" autocomplete="current-password" placeholder="пароль из секретов функции">
     </label>
-    <label class="check"><input type="checkbox" id="gRemember"> запомнить в этой вкладке</label>
+    <label class="check" style="margin-bottom:18px"><input type="checkbox" id="gRemember"> запомнить в этой вкладке</label>
     <button class="btn wide" id="gBtn" type="submit">Войти</button>
     <div class="err" id="gErr"></div>
   </form>
@@ -247,7 +195,6 @@ tbody tr.click{cursor:pointer}
   </aside>
   <main>
     <header id="top">
-      <button class="icon-btn" id="menuBtn" title="Меню">☰</button>
       <div><h2 id="vTitle">Обзор</h2><div class="host" id="vHost"></div></div>
       <div class="sp"></div>
       <span class="pill" id="balPill">баланс <b>—</b></span>
@@ -263,8 +210,8 @@ tbody tr.click{cursor:pointer}
 
 <script>
 'use strict';
-/* ================= состояние ================= */
 const S = { url:'', pass:'', view:'overview', data:{}, busy:false };
+const CODES = { list:[], sel:new Set(), onlyFree:false };
 const $ = s => document.querySelector(s);
 const nf = new Intl.NumberFormat('ru-RU');
 const rub = v => (Number(v)||0).toFixed(2).replace('.',',') + ' ₽';
@@ -274,6 +221,11 @@ const dt = s => { if(!s) return '—'; const d=new Date(s); return isNaN(d)?'—
 const ago = s => { if(!s) return '—'; const m=Math.floor((Date.now()-new Date(s))/60000);
   if(m<1) return 'только что'; if(m<60) return m+' мин'; const h=Math.floor(m/60); return h<24?h+' ч':Math.floor(h/24)+' дн'; };
 const chip = p => '<span class="chip c-'+esc(p||'none')+'">'+esc((p||'none').toUpperCase())+'</span>';
+
+const SALE = [['light','Light'],['standard','Standard'],['prime','Prime'],['coder','Coder+']];
+const ALL_PLANS = ['none','trial','light','standard','prime','pro','coder','admin'];
+const PLAN_KEYS = ['trial','light','standard','prime','coder'];
+const TIERS = [['light','Быстрая'],['standard','Базовая'],['smart','Умная'],['max','Максимальная'],['alt','Альтернатива']];
 
 const NAV = [
   ['overview','Обзор','M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 8h6V4h-6z'],
@@ -289,7 +241,6 @@ const NAV = [
 const TITLES = {overview:'Обзор',devices:'Устройства',codes:'Коды подписки',models:'Каталог нейросетей',
   plans:'Тарифы',settings:'Настройки сервера',prompts:'Промпты персонажей',notices:'Объявления',logs:'Журнал и тревоги'};
 
-/* ================= сеть ================= */
 async function api(action, payload){
   const r = await fetch(S.url.replace(/\/+$/,'') + '/functions/v1/synq-admin', {
     method:'POST',
@@ -306,7 +257,7 @@ function toast(msg, kind){
   d.className='toast'+(kind?' '+kind:''); d.textContent=msg;
   $('#toasts').appendChild(d);
   setTimeout(()=>{ d.style.transition='opacity .3s,transform .3s'; d.style.opacity='0'; d.style.transform='translateY(8px)';
-    setTimeout(()=>d.remove(),320); }, kind==='bad'?5200:2800);
+    setTimeout(()=>d.remove(),320); }, kind==='bad'?5200:2600);
 }
 async function run(fn, okMsg){
   if(S.busy) return;
@@ -320,7 +271,6 @@ function closeModal(){ $('#modal').hidden=true; $('#modalCard').innerHTML=''; }
 $('#modal').addEventListener('click',e=>{ if(e.target.id==='modal') closeModal(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('#modal').hidden) closeModal(); });
 
-/* ================= вход ================= */
 $('#gateForm').addEventListener('submit', async e=>{
   e.preventDefault();
   const url=$('#gUrl').value.trim(), pass=$('#gPass').value;
@@ -331,7 +281,7 @@ $('#gateForm').addEventListener('submit', async e=>{
   try{
     const o=await api('overview');
     S.data.overview=o;
-    if($('#gRemember').checked){ sessionStorage.setItem('synq_admin', JSON.stringify({url,pass})); }
+    if($('#gRemember').checked) sessionStorage.setItem('synq_admin', JSON.stringify({url,pass}));
     $('#gate').hidden=true; $('#gate').style.display='none'; $('#app').hidden=false;
     $('#vHost').textContent=url.replace(/^https?:\/\//,'');
     buildNav(); paintBalance(o.balance); go('overview');
@@ -348,7 +298,6 @@ $('#gateForm').addEventListener('submit', async e=>{
   }catch(e){}
 })();
 $('#logoutBtn').onclick=()=>{ sessionStorage.removeItem('synq_admin'); location.reload(); };
-$('#menuBtn').onclick=()=>$('#rail').classList.toggle('open');
 $('#refreshBtn').onclick=()=>go(S.view,true);
 
 function buildNav(){
@@ -356,7 +305,7 @@ function buildNav(){
     '<button class="nav-i'+(n[0]===S.view?' on':'')+'" data-v="'+n[0]+'">'+
     '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+n[2]+'"/></svg>'+
     '<span>'+n[1]+'</span></button>').join('');
-  $('#nav').querySelectorAll('.nav-i').forEach(b=>b.onclick=()=>{ $('#rail').classList.remove('open'); go(b.dataset.v); });
+  $('#nav').querySelectorAll('.nav-i').forEach(b=>b.onclick=()=>go(b.dataset.v));
 }
 function paintBalance(b){
   const p=$('#balPill'); if(!b){ p.innerHTML='баланс <b>—</b>'; return; }
@@ -367,12 +316,12 @@ function paintBalance(b){
 async function go(view, force){
   S.view=view; $('#vTitle').textContent=TITLES[view]||view;
   $('#nav').querySelectorAll('.nav-i').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
-  if(!force && S.data[view]){ render(); return; }
+  if(!force && S.data[view] && view!=='codes'){ render(); return; }
   $('#wrap').innerHTML='<div class="empty"><span class="spin"></span></div>';
   try{
     if(view==='overview'){ S.data.overview=await api('overview'); S.data.alerts=await api('alerts'); paintBalance(S.data.overview.balance); }
     else if(view==='devices') S.data.devices=await api('devices',{q:'',limit:300});
-    else if(view==='codes') S.data.codes=await api('licenses',{limit:300});
+    else if(view==='codes'){ const r=await api('licenses',{limit:500}); CODES.list=Array.isArray(r)?r:[]; CODES.sel.clear(); }
     else if(view==='models') S.data.models=await api('models');
     else if(view==='plans') S.data.plans=await api('plans');
     else if(view==='settings') S.data.settings=await api('settings');
@@ -391,7 +340,7 @@ function render(){
   bind();
 }
 
-/* ================= обзор ================= */
+/* ---------- обзор ---------- */
 function stat(label,value,sub,color){
   return '<div class="card acc" style="--cc:'+(color||'var(--a)')+'"><div class="stat-l">'+label+'</div>'+
     '<div class="stat-v">'+value+'</div>'+(sub?'<div class="stat-s">'+sub+'</div>':'')+'</div>';
@@ -403,7 +352,7 @@ function vOverview(){
   return '<div class="grid g-stats">'+
     stat('Устройств',num(o.devices),(o.online||0)+' в сети сейчас','var(--a)')+
     stat('Платных тарифов',num(s.activePaid),'триалов: '+num(s.trials),'var(--b)')+
-    stat('Траты сегодня',rub(s.todayRub),num(s.todayRequests)+' запросов · '+num(s.todayDevices)+' устр.','var(--ok)')+
+    stat('Траты сегодня',rub(s.todayRub),num(s.todayRequests)+' запросов','var(--ok)')+
     stat('Траты за месяц',rub(s.monthRub),'по данным учёта','var(--warn)')+
   '</div>'+
   '<div class="sec-t">Баланс ProxyAPI</div>'+
@@ -414,7 +363,6 @@ function vOverview(){
       '<div class="kv"><span>Остаток</span><b style="color:'+((Number(b.left)||0)<=0?'#ffb3b3':'var(--ok)')+'">'+rub(b.left)+'</b></div>'+
       '<div class="kv"><span>Порог тревоги</span><b>'+rub(b.low)+'</b></div>'+
       '<div class="bar"><i style="width:'+pct.toFixed(1)+'%"></i></div>'+
-      '<div class="hint" style="margin-top:10px">Сумму ставишь ты сам по кабинету ProxyAPI. Пока стоит 0, сервер считает, что деньги кончились, и шлёт тревоги.</div>'+
     '</div>'+
     '<div class="card">'+
       '<div class="stat-l">Поставить остаток</div>'+
@@ -422,17 +370,16 @@ function vOverview(){
         '<label class="field"><span>Рублей на счету</span><input class="inp mono" id="balIn" type="number" min="0" step="1" placeholder="1000"></label>'+
         '<button class="btn" id="balSet">Сохранить</button>'+
       '</div>'+
-      '<div class="hint" style="margin-top:14px">После сохранения тревоги о нулевом балансе перестанут приходить.</div>'+
+      '<div class="hint" style="margin-top:14px">Сумму берёшь из кабинета ProxyAPI. Пока стоит 0 — сервер шлёт тревоги о пустом балансе.</div>'+
     '</div>'+
   '</div>'+
   '<div class="sec-t">Тревоги<span class="sp"></span>'+(al.length?'<button class="btn ghost sm" id="alClear">Очистить журнал</button>':'')+'</div>'+
   (al.length ? '<div class="tbl"><table><thead><tr><th>Когда</th><th>Тип</th><th>Сообщение</th></tr></thead><tbody>'+
       al.slice(0,20).map(a=>'<tr><td class="mono">'+dt(a.created_at)+'</td><td><span class="chip">'+esc(a.kind)+'</span></td><td>'+esc(a.message)+'</td></tr>').join('')+
-      '</tbody></table></div>'
-    : '<div class="card"><div class="empty">Тревог нет.</div></div>');
+      '</tbody></table></div>' : '<div class="card"><div class="empty">Тревог нет.</div></div>');
 }
 
-/* ================= устройства ================= */
+/* ---------- устройства ---------- */
 function vDevices(){
   const list=Array.isArray(S.data.devices)?S.data.devices:(S.data.devices&&S.data.devices.items)||[];
   return '<div class="row" style="margin-bottom:14px">'+
@@ -456,14 +403,13 @@ async function openDevice(hw){
   let d;
   try{ d=await api('device',{hwid:hw}); }catch(e){ toast(e.message,'bad'); return; }
   const dev=d.device||{}, usage=d.usage||[], lic=d.licenses||[];
-  const plans=['none','trial','standard','prime','coder','admin'];
   modal('<h3>Устройство</h3><div class="hint mono">'+esc(hw)+'</div>'+
     '<div class="kv"><span>Тариф</span><b>'+esc(dev.plan||'—')+'</b></div>'+
     '<div class="kv"><span>Действует до</span><b>'+dt(dev.plan_expires_at)+'</b></div>'+
     '<div class="kv"><span>Последний запрос</span><b>'+ago(dev.last_seen)+'</b></div>'+
     '<div class="sec-t">Тариф и срок</div>'+
     '<div class="row">'+
-      '<label class="field"><span>Тариф</span><select class="inp" id="dPlan">'+plans.map(p=>'<option'+(p===dev.plan?' selected':'')+'>'+p+'</option>').join('')+'</select></label>'+
+      '<label class="field"><span>Тариф</span><select class="inp" id="dPlan">'+ALL_PLANS.map(p=>'<option'+(p===dev.plan?' selected':'')+'>'+p+'</option>').join('')+'</select></label>'+
       '<label class="field" style="max-width:120px"><span>Дней</span><input class="inp mono" id="dDays" type="number" value="30" min="1"></label>'+
       '<button class="btn" id="dGrant">Выдать</button>'+
     '</div>'+
@@ -516,15 +462,17 @@ async function openDevice(hw){
   });
 }
 
-/* ================= коды ================= */
+/* ---------- коды ---------- */
+function visibleCodes(){ return CODES.onlyFree ? CODES.list.filter(l=>!l.hwid) : CODES.list; }
+function freeCodes(){ return CODES.list.filter(l=>!l.hwid); }
+
 function vCodes(){
-  const list=S.data.codes||[];
-  const free=list.filter(l=>!l.hwid).length;
+  const free=freeCodes().length;
   return '<div class="card">'+
     '<div class="stat-l">Выдать коды подписки</div>'+
     '<div class="row" style="margin-top:12px">'+
       '<label class="field" style="max-width:180px"><span>Тариф</span><select class="inp" id="cPlan">'+
-        '<option value="standard">Standard</option><option value="prime">Prime</option><option value="coder" selected>Coder+</option>'+
+        SALE.map(p=>'<option value="'+p[0]+'"'+(p[0]==='light'?' selected':'')+'>'+p[1]+'</option>').join('')+
       '</select></label>'+
       '<label class="field" style="max-width:120px"><span>Дней</span><input class="inp mono" id="cDays" type="number" value="30" min="1"></label>'+
       '<label class="field" style="max-width:120px"><span>Штук</span><input class="inp mono" id="cCount" type="number" value="1" min="1" max="50"></label>'+
@@ -532,34 +480,101 @@ function vCodes(){
       '<button class="btn" id="cMake">Создать</button>'+
     '</div>'+
     '<div id="cOut" style="margin-top:14px"></div>'+
-    '<div class="row" style="margin-top:14px"><button class="btn ghost sm" id="cAdmin">Код администратора</button>'+
-    '<div class="hint">Одноразовый, привязывается к первому устройству.</div></div>'+
+    '<div class="row" style="margin-top:14px;align-items:center">'+
+      '<button class="btn ghost sm" id="cAdmin">Код администратора</button>'+
+      '<div class="hint">Одноразовый, привязывается к первому устройству.</div>'+
+    '</div>'+
+    '<div id="cErr"></div>'+
   '</div>'+
-  '<div class="sec-t">Все коды<span class="sp"></span><span class="hint">свободных: '+free+' из '+list.length+'</span>'+
-    '<label class="check" style="margin:0"><input type="checkbox" id="cOnlyFree"> только свободные</label></div>'+
-  codesTable(list,false);
+  '<div class="sec-t">Все коды<span class="sp"></span>'+
+    '<span class="hint">свободных: '+free+' из '+CODES.list.length+'</span>'+
+    '<label class="check"><input type="checkbox" id="cOnlyFree"'+(CODES.onlyFree?' checked':'')+'> только свободные</label>'+
+  '</div>'+
+  '<div class="bulk">'+
+    '<button class="btn ghost sm" id="cSelFree">Выделить все свободные</button>'+
+    '<button class="btn ghost sm" id="cSelNone">Снять выделение</button>'+
+    '<button class="btn ghost sm" id="cCopySel">Копировать выбранные</button>'+
+    '<div class="sp"></div>'+
+    '<span class="cnt">выбрано: <b id="cSelCnt">0</b></span>'+
+    '<button class="btn bad sm" id="cDelSel" disabled>Удалить выбранные</button>'+
+  '</div>'+
+  '<div id="cTbl">'+codesTable()+'</div>';
 }
-function codesTable(list,onlyFree){
-  const rows=onlyFree?list.filter(l=>!l.hwid):list;
+function codesTable(){
+  const rows=visibleCodes();
   if(!rows.length) return '<div class="card"><div class="empty">Кодов нет.</div></div>';
-  return '<div class="tbl"><table><thead><tr><th>Код</th><th>Тариф</th><th>Дней</th><th>Статус</th><th>Пометка</th><th>Создан</th><th></th></tr></thead><tbody>'+
-    rows.map(l=>'<tr>'+
-      '<td class="mono" style="letter-spacing:.03em">'+esc(l.code)+'</td>'+
-      '<td>'+chip(l.plan)+'</td><td class="mono">'+(l.days||0)+'</td>'+
-      '<td>'+(l.hwid?'<span class="chip c-none">занят</span>':'<span class="chip c-trial">свободен</span>')+'</td>'+
-      '<td>'+esc(l.note||'—')+'</td><td class="mono">'+dt(l.created_at)+'</td>'+
-      '<td style="white-space:nowrap"><button class="btn ghost sm cp" data-c="'+esc(l.code)+'">Копировать</button>'+
-      (l.hwid?'':' <button class="btn bad sm del" data-c="'+esc(l.code)+'">✕</button>')+'</td></tr>').join('')+
-    '</tbody></table></div>';
+  const allSel = rows.length>0 && rows.every(l=>CODES.sel.has(l.code));
+  return '<div class="tbl"><table><thead><tr>'+
+    '<th style="width:34px"><input type="checkbox" class="rowcheck" id="cHead"'+(allSel?' checked':'')+' title="Выделить все показанные"></th>'+
+    '<th>Код</th><th>Тариф</th><th>Дней</th><th>Статус</th><th>Пометка</th><th>Создан</th><th></th>'+
+    '</tr></thead><tbody>'+
+    rows.map(l=>{
+      const on=CODES.sel.has(l.code);
+      return '<tr class="'+(on?'sel':'')+'" data-code="'+esc(l.code)+'">'+
+        '<td><input type="checkbox" class="rowcheck cRow" data-c="'+esc(l.code)+'"'+(on?' checked':'')+'></td>'+
+        '<td class="mono" style="letter-spacing:.03em">'+esc(l.code)+'</td>'+
+        '<td>'+chip(l.plan)+'</td><td class="mono">'+(l.days||0)+'</td>'+
+        '<td>'+(l.hwid?'<span class="chip c-none">занят</span>':'<span class="chip c-trial">свободен</span>')+'</td>'+
+        '<td>'+esc(l.note||'—')+'</td><td class="mono">'+dt(l.created_at)+'</td>'+
+        '<td style="white-space:nowrap"><button class="btn ghost sm cp" data-c="'+esc(l.code)+'">Копировать</button>'+
+        (l.hwid?'':' <button class="btn bad sm del1" data-c="'+esc(l.code)+'" title="Удалить без подтверждения">✕</button>')+'</td></tr>';
+    }).join('')+'</tbody></table></div>';
+}
+function refreshCodesUI(){
+  const box=$('#cTbl'); if(box) box.innerHTML=codesTable();
+  const cnt=$('#cSelCnt'); if(cnt) cnt.textContent=String(CODES.sel.size);
+  const del=$('#cDelSel');
+  if(del){ del.disabled=CODES.sel.size===0; del.textContent=CODES.sel.size?('Удалить выбранные ('+CODES.sel.size+')'):'Удалить выбранные'; }
+  bindCodeRows();
+}
+function bindCodeRows(){
+  document.querySelectorAll('.cRow').forEach(cb=>cb.onchange=()=>{
+    const c=cb.dataset.c;
+    cb.checked?CODES.sel.add(c):CODES.sel.delete(c);
+    const tr=cb.closest('tr'); if(tr) tr.classList.toggle('sel',cb.checked);
+    const cnt=$('#cSelCnt'); if(cnt) cnt.textContent=String(CODES.sel.size);
+    const del=$('#cDelSel');
+    if(del){ del.disabled=CODES.sel.size===0; del.textContent=CODES.sel.size?('Удалить выбранные ('+CODES.sel.size+')'):'Удалить выбранные'; }
+    const head=$('#cHead'); const rows=visibleCodes();
+    if(head) head.checked = rows.length>0 && rows.every(l=>CODES.sel.has(l.code));
+  });
+  const head=$('#cHead');
+  if(head) head.onchange=()=>{
+    visibleCodes().forEach(l=>head.checked?CODES.sel.add(l.code):CODES.sel.delete(l.code));
+    refreshCodesUI();
+  };
+  document.querySelectorAll('.cp').forEach(b=>b.onclick=e=>{ e.stopPropagation(); copy(b.dataset.c,'Код скопирован'); });
+  document.querySelectorAll('.del1').forEach(b=>b.onclick=e=>{
+    e.stopPropagation();
+    deleteCodes([b.dataset.c]);
+  });
+}
+async function deleteCodes(codes){
+  if(!codes.length) return;
+  const del=$('#cDelSel');
+  const label=del?del.textContent:'';
+  if(del){ del.disabled=true; }
+  let ok=0, fail=0, lastErr='';
+  for(let i=0;i<codes.length;i++){
+    if(del) del.textContent='Удаляю… '+(i+1)+'/'+codes.length;
+    try{ await api('license_del',{code:codes[i]}); ok++; CODES.sel.delete(codes[i]); }
+    catch(e){ fail++; lastErr=e.message||String(e); }
+  }
+  try{ const r=await api('licenses',{limit:500}); CODES.list=Array.isArray(r)?r:[]; }catch(e){}
+  [...CODES.sel].forEach(c=>{ if(!CODES.list.some(l=>l.code===c)) CODES.sel.delete(c); });
+  refreshCodesUI();
+  const freeEl=document.querySelector('#wrap .sec-t .hint');
+  if(freeEl) freeEl.textContent='свободных: '+freeCodes().length+' из '+CODES.list.length;
+  if(del){ del.textContent=label; del.disabled=CODES.sel.size===0; }
+  if(fail) toast('Удалено '+ok+', не удалось '+fail+': '+lastErr,'bad');
+  else toast(ok===1?'Код удалён':'Удалено кодов: '+ok,'ok');
 }
 
-/* ================= нейросети ================= */
-const TIERS=[['light','Быстрая'],['standard','Базовая'],['smart','Умная'],['max','Максимальная'],['alt','Альтернатива']];
-const PLAN_KEYS=['trial','standard','prime','coder'];
+/* ---------- нейросети ---------- */
 function vModels(){
   const list=S.data.models||[];
   return '<div class="sec-t">Каталог<span class="sp"></span><button class="btn sm" id="mNew">+ Добавить модель</button></div>'+
-    '<div class="hint" style="margin-bottom:10px">proxy_id — точный идентификатор ProxyAPI, обязательно с вендором: <span class="mono">openai/gpt-6-luna</span>. Цены — рубли за миллион токенов.</div>'+
+    '<div class="hint" style="margin-bottom:10px">proxy_id — точный идентификатор ProxyAPI с вендором: <span class="mono">openai/gpt-6-luna</span>. Цены — рубли за миллион токенов.</div>'+
     (list.length?'<div class="tbl"><table><thead><tr><th>id</th><th>Название</th><th>Уровень</th><th>Тарифы</th><th>proxy_id</th><th>Вход</th><th>Выход</th><th>Вкл</th></tr></thead><tbody>'+
       list.map(m=>'<tr class="click" data-id="'+esc(m.id)+'">'+
         '<td class="mono">'+esc(m.id)+'</td><td>'+esc(m.title)+'</td>'+
@@ -574,7 +589,7 @@ function modelModal(m){
   m=m||{id:'',title:'',tier:'standard',plans:['standard'],proxy_id:'',price_in:0,price_out:0,enabled:true,sort:100};
   const isNew=!m.id;
   modal('<h3>'+(isNew?'Новая модель':'Модель · '+esc(m.id))+'</h3>'+
-    '<div class="hint">id — только латиница, цифры, точка, дефис; без слэша.</div>'+
+    '<div class="hint">id — латиница, цифры, точка, дефис; без слэша.</div>'+
     '<div class="row">'+
       '<label class="field"><span>id</span><input class="inp mono" id="mId" value="'+esc(m.id)+'"'+(isNew?'':' readonly')+'></label>'+
       '<label class="field"><span>Название</span><input class="inp" id="mTitle" value="'+esc(m.title)+'"></label>'+
@@ -612,17 +627,17 @@ function modelModal(m){
     closeModal(); toast('Модель сохранена','ok'); go('models',true);
   });
   if(!isNew) $('#mDel').onclick=()=>run(async()=>{
-    if(!confirm('Удалить модель '+m.id+'?')) return;
-    await api('model_del',{id:m.id}); closeModal(); toast('Удалено','ok'); go('models',true);
+    await api('model_del',{id:m.id}); closeModal(); toast('Модель удалена','ok'); go('models',true);
   });
 }
 
-/* ================= тарифы ================= */
+/* ---------- тарифы ---------- */
 function vPlans(){
   const list=S.data.plans||[];
-  return '<div class="hint" style="margin-bottom:12px">Лимиты — на период. Ноль означает «без лимита». Цена здесь справочная, оплату принимает сайт.</div>'+
+  const col=p=>p==='coder'?'warn':p==='prime'||p==='pro'?'b':p==='trial'?'ok':p==='light'?'lime':'a';
+  return '<div class="hint" style="margin-bottom:12px">Лимиты — на период. Ноль означает «без лимита». Цена здесь справочная.</div>'+
     '<div class="grid g-2">'+list.map(p=>
-      '<div class="card acc" style="--cc:var(--'+(p.plan==='coder'?'warn':p.plan==='prime'?'b':p.plan==='trial'?'ok':'a')+')">'+
+      '<div class="card acc" style="--cc:var(--'+col(p.plan)+')">'+
         '<div style="display:flex;align-items:center;gap:9px;margin-bottom:12px">'+chip(p.plan)+'<b>'+esc(p.title||p.plan)+'</b></div>'+
         '<label class="field"><span>Название</span><input class="inp" data-f="title" data-p="'+esc(p.plan)+'" value="'+esc(p.title||'')+'"></label>'+
         '<div class="row">'+
@@ -638,9 +653,9 @@ function vPlans(){
       '</div>').join('')+'</div>';
 }
 
-/* ================= настройки ================= */
+/* ---------- настройки ---------- */
 const SET_INFO={
-  balance_rub:'Баланс ProxyAPI, ₽ (ставится и на вкладке «Обзор»)',
+  balance_rub:'Баланс ProxyAPI, ₽',
   low_balance_rub:'Порог тревоги об остатке, ₽',
   base_rub_per_million:'База пересчёта: ₽ за миллион единиц лимита',
   stt_rub_per_sec:'Себестоимость распознавания, ₽ за секунду',
@@ -653,8 +668,8 @@ function vSettings(){
   const list=S.data.settings||[];
   const map={}; list.forEach(s=>map[s.key]=s.value);
   const keys=Object.keys(SET_INFO);
-  keys.forEach(k=>{ if(!(k in map)) map[k]= k==='log_chats'||k==='promo_prices' ? 'off' : ''; });
-  return '<div class="hint" style="margin-bottom:12px">Значения применяются на сервере в течение ~30 секунд. Пересборка приложения не нужна.</div>'+
+  keys.forEach(k=>{ if(!(k in map)) map[k]= (k==='log_chats'||k==='promo_prices') ? 'off' : ''; });
+  return '<div class="hint" style="margin-bottom:12px">Значения применяются на сервере в течение ~30 секунд.</div>'+
     '<div class="grid g-2">'+keys.map(k=>{
       const isSw = k==='log_chats'||k==='promo_prices';
       const on = String(map[k])==='on';
@@ -668,10 +683,10 @@ function vSettings(){
     }).join('')+'</div>';
 }
 
-/* ================= промпты ================= */
+/* ---------- промпты ---------- */
 function vPrompts(){
   const list=S.data.prompts||[];
-  return '<div class="hint" style="margin-bottom:12px">Тексты живут на сервере. В правилах обязателен плейсхолдер <span class="mono">{language}</span>. Правки применяются без пересборки.</div>'+
+  return '<div class="hint" style="margin-bottom:12px">В правилах обязателен плейсхолдер <span class="mono">{language}</span>.</div>'+
     (list.length?list.map(p=>
       '<div class="card" style="margin-bottom:12px">'+
         '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">'+
@@ -679,20 +694,20 @@ function vPrompts(){
           '<span class="hint">обновлён '+dt(p.updated_at)+'</span></div>'+
         '<textarea class="inp pr-text" data-k="'+esc(p.key)+'">'+esc(p.text)+'</textarea>'+
         '<div class="row" style="margin-top:10px;align-items:flex-end">'+
-          '<label class="field" style="max-width:180px"><span>temperature (пусто = по умолчанию)</span>'+
+          '<label class="field" style="max-width:180px"><span>temperature</span>'+
           '<input class="inp mono pr-temp" data-k="'+esc(p.key)+'" type="number" step="0.1" min="0" max="2" value="'+(p.temperature==null?'':p.temperature)+'"></label>'+
           '<button class="btn pr-save" data-k="'+esc(p.key)+'">Сохранить</button>'+
         '</div>'+
       '</div>').join(''):'<div class="card"><div class="empty">Промптов нет.</div></div>');
 }
 
-/* ================= объявления ================= */
+/* ---------- объявления ---------- */
 function vNotices(){
   const list=S.data.notices||[];
   return '<div class="card">'+
     '<div class="stat-l">Новое объявление</div>'+
     '<div class="hint" style="margin:7px 0 12px">Показывается в приложении один раз. Адресат: <span class="mono">all</span>, тариф или HWID.</div>'+
-    '<label class="field"><span>Текст</span><textarea class="inp" id="nText" style="min-height:90px;font-family:var(--body);font-size:13.5px" placeholder="Праздничные цены до конца недели"></textarea></label>'+
+    '<label class="field"><span>Текст</span><textarea class="inp" id="nText" style="min-height:90px;font-family:var(--body);font-size:13.5px" placeholder="Light уже доступен"></textarea></label>'+
     '<div class="row">'+
       '<label class="field" style="max-width:240px"><span>Кому</span><input class="inp mono" id="nTarget" value="all"></label>'+
       '<button class="btn" id="nAdd">Отправить</button>'+
@@ -707,7 +722,7 @@ function vNotices(){
     :'<div class="card"><div class="empty">Объявлений нет.</div></div>');
 }
 
-/* ================= журнал ================= */
+/* ---------- журнал ---------- */
 function vLogs(){
   const logs=S.data.logs||[], al=S.data.alerts||[];
   const kinds=[...new Set(logs.map(l=>l.kind))];
@@ -725,7 +740,7 @@ function vLogs(){
       '</tbody></table></div>':'<div class="card"><div class="empty">Журнал пуст.</div></div>');
 }
 
-/* ================= привязка обработчиков ================= */
+/* ---------- привязка ---------- */
 function bind(){
   const v=S.view;
   if(v==='overview'){
@@ -745,28 +760,48 @@ function bind(){
     $('#wrap').querySelectorAll('tr[data-hw]').forEach(tr=>tr.onclick=()=>openDevice(tr.dataset.hw));
   }
   if(v==='codes'){
-    $('#cMake').onclick=()=>run(async()=>{
-      const r=await api('make_codes',{plan:$('#cPlan').value,days:Number($('#cDays').value)||30,
-        count:Number($('#cCount').value)||1,note:$('#cNote').value.trim()});
-      const codes=r.codes||[];
-      $('#cOut').innerHTML=codes.map(c=>'<div class="code-box"><b>'+esc(c)+'</b><button class="btn ghost sm cp" data-c="'+esc(c)+'">Копировать</button></div>').join('')+
-        (codes.length>1?'<button class="btn ghost sm" id="cAll">Копировать все</button>':'');
-      bindCopy();
-      const all=$('#cAll'); if(all) all.onclick=()=>copy(codes.join('\n'),'Скопированы все коды');
-      S.data.codes=await api('licenses',{limit:300});
-      toast('Создано кодов: '+codes.length,'ok');
-    });
-    $('#cAdmin').onclick=()=>run(async()=>{
-      const r=await api('make_admin_code',{note:'из пульта'});
-      $('#cOut').innerHTML='<div class="code-box"><b>'+esc(r.code)+'</b><button class="btn ghost sm cp" data-c="'+esc(r.code)+'">Копировать</button></div>';
-      bindCopy(); S.data.codes=await api('licenses',{limit:300}); toast('Код администратора создан','ok');
-    });
-    $('#cOnlyFree').onchange=e=>{
-      const box=$('#wrap').querySelector('.tbl');
-      const tmp=document.createElement('div'); tmp.innerHTML=codesTable(S.data.codes||[],e.target.checked);
-      box.replaceWith(tmp.firstElementChild); bindCopy(); bindDel();
+    $('#cMake').onclick=async()=>{
+      const btn=$('#cMake'); btn.disabled=true;
+      $('#cErr').innerHTML='';
+      try{
+        const r=await api('make_codes',{
+          plan:$('#cPlan').value, days:Number($('#cDays').value)||30,
+          count:Number($('#cCount').value)||1, note:$('#cNote').value.trim()
+        });
+        const codes=r.codes||[];
+        $('#cOut').innerHTML=codes.map(c=>'<div class="code-box"><b>'+esc(c)+'</b><button class="btn ghost sm cp2" data-c="'+esc(c)+'">Копировать</button></div>').join('')+
+          (codes.length>1?'<button class="btn ghost sm" id="cAll">Копировать все</button>':'');
+        document.querySelectorAll('.cp2').forEach(b=>b.onclick=()=>copy(b.dataset.c,'Код скопирован'));
+        const all=$('#cAll'); if(all) all.onclick=()=>copy(codes.join('\n'),'Скопированы все коды');
+        const lr=await api('licenses',{limit:500}); CODES.list=Array.isArray(lr)?lr:[];
+        codes.forEach(c=>CODES.sel.add(c));
+        render();
+        $('#cOut').innerHTML=codes.map(c=>'<div class="code-box"><b>'+esc(c)+'</b></div>').join('');
+        toast('Создано кодов: '+codes.length,'ok');
+      }catch(e){ showCodeError(e.message); }
+      finally{ const b=$('#cMake'); if(b) b.disabled=false; }
     };
-    bindCopy(); bindDel();
+    $('#cAdmin').onclick=async()=>{
+      const btn=$('#cAdmin'); btn.disabled=true; $('#cErr').innerHTML='';
+      try{
+        const r=await api('make_admin_code',{note:'из пульта'});
+        $('#cOut').innerHTML='<div class="code-box"><b>'+esc(r.code)+'</b><button class="btn ghost sm" id="cpAdm">Копировать</button></div>';
+        $('#cpAdm').onclick=()=>copy(r.code,'Код администратора скопирован');
+        const lr=await api('licenses',{limit:500}); CODES.list=Array.isArray(lr)?lr:[];
+        refreshCodesUI();
+        toast('Код администратора создан','ok');
+      }catch(e){ showCodeError(e.message); }
+      finally{ const b=$('#cAdmin'); if(b) b.disabled=false; }
+    };
+    $('#cOnlyFree').onchange=e=>{ CODES.onlyFree=e.target.checked; refreshCodesUI(); };
+    $('#cSelFree').onclick=()=>{ freeCodes().forEach(l=>CODES.sel.add(l.code)); refreshCodesUI(); };
+    $('#cSelNone').onclick=()=>{ CODES.sel.clear(); refreshCodesUI(); };
+    $('#cCopySel').onclick=()=>{
+      if(!CODES.sel.size) return toast('Ничего не выбрано');
+      copy([...CODES.sel].join('\n'),'Скопировано кодов: '+CODES.sel.size);
+    };
+    $('#cDelSel').onclick=()=>deleteCodes([...CODES.sel]);
+    refreshCodesUI();
   }
   if(v==='models'){
     $('#mNew').onclick=()=>modelModal(null);
@@ -818,7 +853,6 @@ function bind(){
       sw.classList.toggle('on',on); toast(on?'Включено':'Выключено','ok');
     }));
     $('#wrap').querySelectorAll('.n-del').forEach(b=>b.onclick=()=>run(async()=>{
-      if(!confirm('Удалить объявление?')) return;
       await api('notice_del',{id:Number(b.dataset.id)}); toast('Удалено','ok'); go('notices',true);
     }));
   }
@@ -827,18 +861,14 @@ function bind(){
     $('#logKind').onchange=()=>run(async()=>{ S.data.logs=await api('logs',{limit:150,kind:$('#logKind').value}); render(); });
   }
 }
-function bindCopy(){
-  $('#wrap').querySelectorAll('.cp').forEach(b=>b.onclick=e=>{ e.stopPropagation(); copy(b.dataset.c,'Код скопирован'); });
-}
-function bindDel(){
-  $('#wrap').querySelectorAll('.del').forEach(b=>b.onclick=e=>{
-    e.stopPropagation();
-    run(async()=>{
-      if(!confirm('Удалить код '+b.dataset.c+'?')) return;
-      await api('license_del',{code:b.dataset.c});
-      S.data.codes=await api('licenses',{limit:300}); render(); toast('Код удалён','ok');
-    });
-  });
+function showCodeError(msg){
+  const box=$('#cErr'); if(!box) return;
+  const missing=/synq_make_admin_code|PGRST202|404/i.test(msg||'');
+  box.innerHTML='<div class="errbox"><b>Не получилось.</b> '+esc(msg||'')+
+    (missing?'<br><br>В базе нет функции <span class="mono">synq_make_admin_code</span>. Выполни в SQL Editor:'+
+      '<pre>drop function if exists public.synq_make_admin_code(text);\n\ncreate or replace function public.synq_make_admin_code(p_note text default \'admin\')\nreturns text language plpgsql security definer set search_path=public as $fn$\ndeclare c text; ch text := \'ABCDEFGHJKLMNPQRSTUVWXYZ23456789\'; g int; k int;\nbegin\n  loop\n    c := \'SYNQ\';\n    for g in 1..4 loop\n      c := c || \'-\';\n      for k in 1..4 loop c := c || substr(ch, 1+floor(random()*length(ch))::int, 1); end loop;\n    end loop;\n    exit when not exists (select 1 from public.synq_licenses where code=c);\n  end loop;\n  insert into public.synq_licenses(code,plan,days,note,created_at)\n  values (c,\'admin\',36500,coalesce(nullif(p_note,\'\'),\'admin\'),now());\n  return c;\nend $fn$;\n\ngrant execute on function public.synq_make_admin_code(text) to anon, authenticated, service_role;</pre>':'')+
+    '</div>';
+  toast(msg||'Ошибка','bad');
 }
 async function clearAlerts(){
   await run(async()=>{ await api('alerts_clear'); S.data.alerts=[]; render(); toast('Журнал тревог очищен','ok'); });
