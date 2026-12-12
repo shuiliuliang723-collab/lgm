@@ -3,32 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SYNQ · Пульт владельца</title>
+<title>SYNQ · Пульт</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#07090d; --bg2:#0b0f15;
-  --surf:rgba(255,255,255,.035); --surf2:rgba(255,255,255,.058); --over:#121722;
-  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.17);
+  --bg:#07090d; --panel:rgba(255,255,255,.035); --panel2:rgba(255,255,255,.055);
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
   --text:#e6ecf5; --muted:#8792a6; --dim:#5d6779;
-  --a:#4cc9ff; --b:#c9a3ff; --lime:#8cf05a; --mint:#5eead4; --amber:#ffb347;
-  --bad:#ff6b6b; --hot:#ff5d8f;
-  --rail:238px; --r:14px;
+  --a:#4cc9ff; --b:#c9a3ff; --li:#b6ff3d; --am:#ffb347; --vi:#9d7bff; --mg:#ff4fa3;
+  --ok:#5eead4; --bad:#ff6b6b;
+  --rail:236px; --r:14px;
   --disp:'Space Grotesk',system-ui,sans-serif;
   --body:'Inter',system-ui,sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,monospace;
 }
 *{box-sizing:border-box}
-[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:hidden}
 body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:
   radial-gradient(940px 540px at 10% -10%,rgba(76,201,255,.14),transparent 62%),
   radial-gradient(780px 500px at 94% 2%,rgba(201,163,255,.11),transparent 60%),
   radial-gradient(720px 620px at 58% 112%,rgba(140,240,90,.06),transparent 62%)}
-body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.4;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E")}
 ::-webkit-scrollbar{width:11px;height:11px}
 ::-webkit-scrollbar-track{background:rgba(255,255,255,.035);border-radius:9px}
 ::-webkit-scrollbar-thumb{border-radius:9px;border:2px solid transparent;background-clip:padding-box;background-image:linear-gradient(180deg,var(--a),var(--b))}
@@ -40,163 +37,168 @@ h1,h2,h3{font-family:var(--disp);margin:0;letter-spacing:-.01em}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .sp{flex:1}
 
-/* видимость только через .on — атрибут hidden больше ни на что не влияет */
-#gate{display:none;position:relative;z-index:2;height:100%;place-items:center;padding:24px}
-#gate.on{display:grid}
-#app{display:none;position:relative;z-index:2;height:100%;grid-template-columns:var(--rail) 1fr}
-#app.on{display:grid}
-#modal{display:none;position:fixed;inset:0;z-index:50;place-items:center;padding:22px;background:rgba(4,6,10,.74);backdrop-filter:blur(7px)}
-#modal.on{display:grid}
-
-.gate-card{width:min(440px,100%);border:1px solid var(--line);border-radius:20px;padding:30px;background:linear-gradient(165deg,rgba(255,255,255,.065),rgba(255,255,255,.015));box-shadow:0 30px 90px rgba(0,0,0,.62)}
-.mark{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,var(--a),var(--b));color:#06121a;font-family:var(--disp);font-weight:700;font-size:17px}
-.gate-card h1{font-size:23px;margin:18px 0 5px}
-.gate-card p{margin:0 0 22px;color:var(--muted);font-size:13px}
-.field{display:block;margin-bottom:14px}
-.field span{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--dim);margin-bottom:6px}
-.inp{width:100%;padding:11px 13px;border-radius:11px;border:1px solid var(--line);background:rgba(0,0,0,.34);transition:border-color .16s,box-shadow .16s}
-.inp:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 3px rgba(76,201,255,.15)}
-select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px}
-textarea.inp{resize:vertical;min-height:120px;font-family:var(--mono);font-size:12.5px;line-height:1.6}
-.check{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12.5px;cursor:pointer;user-select:none}
-.check input{width:16px;height:16px;accent-color:var(--a);cursor:pointer}
-.btn{border:1px solid transparent;border-radius:11px;padding:10px 16px;font-weight:600;font-size:13.5px;background:linear-gradient(140deg,var(--a),var(--b));color:#06121a;transition:transform .12s,filter .16s,box-shadow .16s}
-.btn:hover{filter:brightness(1.08);box-shadow:0 8px 24px rgba(76,201,255,.24)}
+#app{position:relative;z-index:1;height:100%;display:grid;grid-template-rows:auto 1fr}
+header{display:flex;align-items:center;gap:14px;padding:13px 20px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(20,28,54,.88),rgba(8,13,28,.74));backdrop-filter:blur(12px)}
+.logo{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;
+  background:linear-gradient(140deg,var(--a),var(--b));color:#06121a;font-family:var(--disp);font-weight:700;font-size:15px;
+  box-shadow:0 6px 22px rgba(76,201,255,.3)}
+.brand b{font-family:var(--disp);font-size:15px;display:block;line-height:1.2}
+.brand small{font-size:11px;color:var(--dim);letter-spacing:.12em;text-transform:uppercase}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);
+  font-size:12px;color:var(--muted);white-space:nowrap}
+.pill b{font-family:var(--mono);color:var(--text)}
+.pill.ok{border-color:rgba(94,234,212,.4);color:var(--ok)}
+.pill.warn{border-color:rgba(255,179,71,.45);color:var(--am)}
+.pill.bad{border-color:rgba(255,107,107,.45);color:#ffb3b3}
+.btn{border:1px solid transparent;border-radius:11px;padding:10px 16px;font-weight:600;font-size:13px;
+  background:linear-gradient(140deg,var(--a),var(--b));color:#06121a;transition:.14s}
+.btn:hover{filter:brightness(1.08);box-shadow:0 8px 24px rgba(76,201,255,.26)}
 .btn:active{transform:translateY(1px)}
-.btn:disabled{opacity:.45;cursor:default;box-shadow:none;filter:none;transform:none}
+.btn:disabled{opacity:.45;cursor:default;box-shadow:none;filter:none}
 .btn.ghost{background:none;border-color:var(--line2);color:var(--text)}
 .btn.ghost:hover{border-color:var(--a);background:rgba(76,201,255,.09);box-shadow:none}
 .btn.bad{background:none;border-color:rgba(255,107,107,.45);color:#ffb3b3}
 .btn.bad:hover{background:rgba(255,107,107,.13);box-shadow:none}
-.btn.wide{width:100%}
 .btn.sm{padding:6px 11px;font-size:12.5px;border-radius:9px}
-.err{color:#ffb3b3;font-size:12.5px;min-height:18px;margin-top:10px}
+.icon{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:none;display:grid;place-items:center;
+  color:var(--muted);transition:.15s;flex:none}
+.icon:hover{color:var(--text);border-color:var(--a);background:rgba(76,201,255,.09)}
 
-#rail{border-right:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.01));display:flex;flex-direction:column;min-height:0}
-.brand{display:flex;align-items:center;gap:11px;padding:18px 18px 16px}
-.brand .mark{width:36px;height:36px;border-radius:11px;font-size:14px}
-.brand b{font-family:var(--disp);font-size:15px;display:block;line-height:1.2}
-.brand small{color:var(--dim);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+main{display:grid;grid-template-columns:var(--rail) 1fr;min-height:0}
+#rail{border-right:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.01));
+  display:flex;flex-direction:column;min-height:0}
+.railBrand{display:flex;align-items:center;gap:11px;padding:18px 18px 16px}
+.railBrand .logo{width:34px;height:34px;font-size:13px}
 nav{flex:1;overflow-y:auto;padding:6px 10px 14px}
-.nav-i{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:0;padding:9px 11px;border-radius:10px;color:var(--muted);font-size:13.5px;position:relative;transition:background .14s,color .14s}
+.nav-i{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:0;padding:9px 11px;
+  border-radius:10px;color:var(--muted);font-size:13.5px;position:relative;transition:.14s}
 .nav-i:hover{background:rgba(255,255,255,.055);color:var(--text)}
 .nav-i.on{background:linear-gradient(90deg,rgba(76,201,255,.17),rgba(201,163,255,.06));color:var(--text);font-weight:600}
-.nav-i.on:before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--a),var(--b))}
+.nav-i.on:before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:3px;
+  background:linear-gradient(180deg,var(--a),var(--b))}
 .nav-i svg{flex:none;opacity:.9}
-.nav-i .n{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--dim)}
 .rail-foot{padding:12px 16px;border-top:1px solid var(--line);color:var(--dim);font-size:11.5px}
-main{display:flex;flex-direction:column;min-width:0;min-height:0}
-#top{display:flex;align-items:center;gap:12px;padding:14px 22px;border-bottom:1px solid var(--line);background:rgba(7,9,13,.72);backdrop-filter:blur(10px);flex:none}
-#top h2{font-size:17px}
-#top .host{font-family:var(--mono);font-size:11.5px;color:var(--dim)}
-.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--muted);white-space:nowrap}
-.pill b{font-family:var(--mono);color:var(--text)}
-.pill.ok{border-color:rgba(94,234,212,.4);color:var(--mint)}
-.pill.warn{border-color:rgba(255,179,71,.45);color:var(--amber)}
-.pill.bad{border-color:rgba(255,107,107,.45);color:#ffb3b3}
-.icon-btn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:none;display:grid;place-items:center;color:var(--muted);transition:.15s}
-.icon-btn:hover{color:var(--text);border-color:var(--a);background:rgba(76,201,255,.09)}
-#view{flex:1;overflow-y:auto;padding:22px;min-height:0}
-.wrap{max-width:1260px;margin:0 auto}
 
+#view{overflow-y:auto;padding:22px;min-height:0}
+.wrap{max-width:1260px;margin:0 auto}
 .grid{display:grid;gap:14px}
 .g-stats{grid-template-columns:repeat(auto-fit,minmax(196px,1fr))}
 .g-2{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
-.card{border:1px solid var(--line);border-radius:var(--r);padding:17px 18px;background:linear-gradient(160deg,var(--surf2),var(--surf));position:relative;overflow:hidden}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:17px 18px;
+  background:linear-gradient(160deg,var(--panel2),var(--panel));position:relative;overflow:hidden}
 .card.acc:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cc,var(--a))}
 .stat-l{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim)}
 .stat-v{font-family:var(--mono);font-size:30px;font-weight:600;line-height:1.1;margin-top:7px}
 .stat-s{font-size:12px;color:var(--muted);margin-top:5px}
 .sec-t{font-family:var(--disp);font-size:14px;margin:24px 0 11px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .sec-t:first-child{margin-top:0}
-.hint{color:var(--muted);font-size:12.5px;line-height:1.55}
+.hint{font-size:12.5px;color:var(--muted);line-height:1.55}
 .row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
 .row .field{margin:0;flex:1;min-width:130px}
+.field{display:block;margin-bottom:14px}
+.field span{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--dim);margin-bottom:6px}
+.inp{width:100%;padding:11px 13px;border-radius:11px;border:1px solid var(--line);background:rgba(0,0,0,.34);transition:.16s}
+.inp:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 3px rgba(76,201,255,.15)}
+textarea.inp{resize:vertical;min-height:110px;font-family:var(--mono);font-size:12.5px;line-height:1.6}
+select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+.check{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12.5px;cursor:pointer;user-select:none}
+.check input{width:16px;height:16px;accent-color:var(--a);cursor:pointer}
 table{width:100%;border-collapse:collapse;font-size:13px}
-thead th{position:sticky;top:0;background:#0c1017;text-align:left;padding:9px 11px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);border-bottom:1px solid var(--line);z-index:2}
+thead th{position:sticky;top:0;background:#0c1017;text-align:left;padding:9px 11px;font-size:11px;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--dim);border-bottom:1px solid var(--line);z-index:2}
 tbody td{padding:10px 11px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:middle}
 tbody tr{transition:background .12s}
 tbody tr:hover{background:rgba(76,201,255,.055)}
 tbody tr.click{cursor:pointer}
-tbody tr.sel{background:rgba(76,201,255,.11)}
 .tbl{border:1px solid var(--line);border-radius:var(--r);overflow:auto;max-height:60vh;background:rgba(0,0,0,.2)}
 .chip{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid var(--line);white-space:nowrap}
-.c-trial{color:var(--mint);border-color:rgba(94,234,212,.42)}
-.c-light{color:var(--lime);border-color:rgba(140,240,90,.42)}
+.c-trial{color:var(--ok);border-color:rgba(94,234,212,.42)}
+.c-light{color:var(--li);border-color:rgba(182,255,61,.42)}
 .c-standard{color:var(--a);border-color:rgba(76,201,255,.42)}
 .c-prime,.c-pro{color:var(--b);border-color:rgba(201,163,255,.42)}
-.c-coder{color:var(--amber);border-color:rgba(255,179,71,.42)}
+.c-coder{color:var(--am);border-color:rgba(255,179,71,.42)}
 .c-admin{color:#fff;border-color:var(--line2)}
 .c-none{color:var(--dim)}
 .c-banned{color:#ffb3b3;border-color:rgba(255,107,107,.45)}
-.sw{width:42px;height:23px;border-radius:999px;border:1px solid var(--line2);background:rgba(0,0,0,.4);position:relative;flex:none;transition:.18s}
+.sw{width:42px;height:23px;border-radius:999px;border:1px solid var(--line2);background:rgba(0,0,0,.4);
+  position:relative;flex:none;transition:.18s;cursor:pointer}
 .sw:after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:var(--dim);transition:.18s}
-.sw.on{background:linear-gradient(90deg,rgba(76,201,255,.35),rgba(201,163,255,.3));border-color:var(--a)}
+.sw.on{background:linear-gradient(90deg,rgba(76,201,255,.34),rgba(157,123,255,.3));border-color:var(--a)}
 .sw.on:after{left:21px;background:linear-gradient(140deg,var(--a),var(--b))}
 .kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:13px}
 .kv:last-child{border:0}
 .kv span{color:var(--muted)}
 .kv b{font-family:var(--mono);font-weight:600}
-.code-box{font-family:var(--mono);font-size:13px;background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:11px;padding:12px 14px;display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.code-box b{flex:1;letter-spacing:.04em}
-.empty{padding:26px;text-align:center;color:var(--dim);font-size:13px}
 .bar{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}
-.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--a),var(--b))}
-.plans-grid{display:grid;gap:8px;margin-top:6px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
-.plan-check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);cursor:pointer}
-.plan-check input{width:16px;height:16px;accent-color:var(--a)}
-.bulk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.032);margin-bottom:10px}
-.bulk .cnt{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
-.bulk .cnt b{color:var(--a)}
-.rowcheck{width:17px;height:17px;accent-color:var(--a);cursor:pointer}
-.errbox{border:1px solid rgba(255,107,107,.45);background:rgba(255,107,107,.08);border-radius:12px;padding:12px 14px;font-size:12.5px;color:#ffd7d7;line-height:1.55;margin-top:12px}
-.errbox b{color:#ff9d9d}
-.errbox pre{margin:8px 0 0;padding:10px 12px;background:rgba(0,0,0,.42);border-radius:9px;font-family:var(--mono);font-size:11.5px;color:#e6ecf5;overflow:auto;max-height:200px;white-space:pre}
-#modalCard{width:min(680px,100%);max-height:86vh;overflow-y:auto;border:1px solid var(--line2);border-radius:18px;padding:22px;background:linear-gradient(165deg,#121722,#0a0e14);box-shadow:0 30px 90px rgba(0,0,0,.72)}
-#modalCard h3{font-size:17px;margin-bottom:4px}
-#modalCard .hint{margin-bottom:16px}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--a),var(--b));transition:width .25s}
+.empty{padding:26px;text-align:center;color:var(--dim);font-size:13px}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.av-drop{border:1.5px dashed var(--line2);border-radius:13px;padding:22px;text-align:center;cursor:pointer;
+  transition:.18s;background:rgba(126,158,224,.04)}
+.av-drop:hover,.av-drop.over{border-color:var(--a);background:rgba(76,201,255,.08)}
+.av-drop b{font-size:14px;display:block}
+.av-drop span{font-size:12px;color:var(--muted);display:block;margin-top:5px;line-height:1.55}
+.av-drop input{display:none}
+.seg{display:inline-flex;gap:4px;padding:3px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.seg button{background:none;border:none;border-radius:8px;color:var(--muted);font-size:12.5px;padding:6px 12px;transition:.15s}
+.seg button.on{background:linear-gradient(140deg,var(--a),var(--b));color:#06121a;font-weight:700}
+.note{font-size:12px;color:var(--dim);line-height:1.6;margin-top:10px}
+.note b{color:var(--muted)}
+.err{color:#ffb3b3;font-size:12.5px;min-height:18px;margin-top:10px}
+
+#gate{position:relative;z-index:2;height:100%;display:grid;place-items:center;padding:24px}
+.gate-card{width:min(430px,100%);border:1px solid var(--line);border-radius:20px;padding:30px;
+  background:linear-gradient(165deg,rgba(255,255,255,.065),rgba(255,255,255,.015));box-shadow:0 30px 90px rgba(0,0,0,.62)}
+.gate-card h1{font-size:23px;margin:18px 0 5px}
+.gate-card p{margin:0 0 22px;color:var(--muted);font-size:13px}
+.btn.wide{width:100%}
+
 #toasts{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;gap:9px;align-items:flex-end;pointer-events:none}
-.toast{border:1px solid var(--line2);border-radius:12px;padding:11px 15px;font-size:13px;max-width:390px;background:linear-gradient(150deg,#141a26,#0b0f16);box-shadow:0 14px 40px rgba(0,0,0,.55);animation:tin .26s cubic-bezier(.2,.9,.3,1)}
+.toast{border:1px solid var(--line2);border-radius:12px;padding:11px 15px;font-size:13px;max-width:390px;
+  background:linear-gradient(150deg,#141a26,#0b0f16);box-shadow:0 14px 40px rgba(0,0,0,.55);animation:tin .26s cubic-bezier(.2,.9,.3,1)}
 .toast.ok{border-color:rgba(94,234,212,.45)}
 .toast.bad{border-color:rgba(255,107,107,.5)}
 @keyframes tin{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
-.spin{width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.2);border-top-color:var(--a);animation:sp .7s linear infinite;display:inline-block}
+.spin{width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.2);border-top-color:var(--a);
+  animation:sp .7s linear infinite;display:inline-block}
 @keyframes sp{to{transform:rotate(360deg)}}
-@media(max-width:900px){
+
+@media(max-width:980px){
   body{overflow:auto}
-  #app.on{grid-template-columns:1fr;height:auto}
-  #rail{position:sticky;top:0;z-index:20;width:100%;flex-direction:row;align-items:center;gap:6px;padding:8px 10px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}
-  .brand{padding:0;margin-right:4px}
-  .brand div:last-child{display:none}
+  #app{height:auto;min-height:100%}
+  main{grid-template-columns:1fr}
+  #rail{position:sticky;top:0;z-index:20;width:100%;flex-direction:row;align-items:center;gap:6px;padding:8px 10px;
+    overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .railBrand{padding:0;margin-right:4px}
+  .railBrand div:last-child,.rail-foot{display:none}
   nav{display:flex;gap:4px;overflow-x:auto;padding:0}
   .nav-i{flex:none;padding:7px 10px;font-size:12.5px}
-  .nav-i .n{display:none}
-  .rail-foot{display:none}
-  #top{padding:10px 14px;flex-wrap:wrap;gap:8px}
+  header{flex-wrap:wrap;gap:9px;padding:11px 14px}
+  .brand small{display:none}
   #view{padding:14px;overflow:visible}
   .grid,.g-stats,.g-2{grid-template-columns:1fr;gap:10px}
   .row{flex-direction:column;align-items:stretch}
   .row .field{min-width:0;width:100%}
   .tbl{max-height:none;overflow-x:auto}
-  table{font-size:12px;min-width:660px}
+  table{font-size:12px;min-width:640px}
   .inp{font-size:16px}
-  #modal.on{padding:10px;align-items:flex-end}
-  #modalCard{width:100%;max-height:92vh;border-radius:18px 18px 0 0}
 }
 </style>
 </head>
 <body>
 
-<section id="gate" class="on">
+<section id="gate">
   <form class="gate-card" id="gateForm">
-    <div class="mark">SQ</div>
+    <div class="logo">SQ</div>
     <h1>Пульт владельца</h1>
-    <p>Тарифы, коды, устройства и каталог нейросетей. Пароль живёт только в памяти вкладки.</p>
+    <p>Тарифы, коды, устройства, каталог нейросетей и 3D-модели. Пароль живёт только в памяти вкладки.</p>
     <label class="field"><span>Проект Supabase</span>
       <input class="inp" id="gUrl" value="https://cbdokduyhnqoxuzbnuck.supabase.co" autocomplete="off" spellcheck="false">
     </label>
     <label class="field"><span>ADMIN_PASSWORD</span>
-      <input class="inp" id="gPass" type="password" autocomplete="current-password" placeholder="пароль из секретов synq-admin">
+      <input class="inp" id="gPass" type="password" autocomplete="current-password" placeholder="пароль из секретов функции">
     </label>
     <label class="check" style="margin-bottom:18px"><input type="checkbox" id="gRemember"> запомнить в этой вкладке</label>
     <button class="btn wide" id="gBtn" type="submit">Войти</button>
@@ -204,41 +206,31 @@ tbody tr.sel{background:rgba(76,201,255,.11)}
   </form>
 </section>
 
-<div id="app">
+<div id="app" hidden>
   <aside id="rail">
-    <div class="brand"><div class="mark">SQ</div><div><b>SYNQ</b><small>пульт</small></div></div>
+    <div class="railBrand"><div class="logo">SQ</div><div><b>SYNQ</b><small>пульт</small></div></div>
     <nav id="nav"></nav>
     <div class="rail-foot">Пароль только в памяти вкладки</div>
   </aside>
   <main>
-    <header id="top">
-      <div><h2 id="vTitle">Обзор</h2><div class="host" id="vHost"></div></div>
+    <header>
+      <div><h2 id="vTitle">Обзор</h2><div class="hint mono" id="vHost" style="font-size:11px"></div></div>
       <div class="sp"></div>
       <span class="pill" id="balPill">баланс <b>—</b></span>
-      <button class="icon-btn" id="refreshBtn" title="Обновить раздел">⟳</button>
+      <button class="icon" id="refreshBtn" title="Обновить раздел" aria-label="Обновить">⟳</button>
       <button class="btn ghost sm" id="logoutBtn">Выйти</button>
     </header>
     <div id="view"><div class="wrap" id="wrap"></div></div>
   </main>
 </div>
 
-<div id="modal"><div id="modalCard"></div></div>
 <div id="toasts"></div>
 
 <script>
 'use strict';
-
-/* ============================ состояние ============================ */
 const S = { url:'', pass:'', view:'overview', data:{}, busy:false };
 const CODES = { list:[], sel:new Set(), onlyFree:false };
 let PLANS_DB = [];
-
-const FALLBACK_PLANS = [
-  {plan:'trial',title:'Триал'},{plan:'light',title:'Light'},{plan:'standard',title:'Standard'},
-  {plan:'prime',title:'Prime'},{plan:'coder',title:'Coder+'},{plan:'admin',title:'Admin'}
-];
-const NON_SALE = ['none','trial','admin','banned','local','pro'];
-const TIERS = [['light','Быстрая'],['standard','Базовая'],['smart','Умная'],['max','Максимальная'],['alt','Альтернатива']];
 
 const $ = s => document.querySelector(s);
 const nf = new Intl.NumberFormat('ru-RU');
@@ -250,26 +242,12 @@ const ago = s => { if(!s) return '—'; const m=Math.floor((Date.now()-new Date(
   if(m<1) return 'только что'; if(m<60) return m+' мин'; const h=Math.floor(m/60); return h<24?h+' ч':Math.floor(h/24)+' дн'; };
 const chip = p => '<span class="chip c-'+esc(p||'none')+'">'+esc((p||'none').toUpperCase())+'</span>';
 
-function planRows(){ return PLANS_DB.length ? PLANS_DB : FALLBACK_PLANS; }
-function saleList(){
-  const rows = planRows().filter(p => !NON_SALE.includes(p.plan));
-  const order = {light:0,standard:1,prime:2,coder:3};
-  return rows.sort((a,b)=>(order[a.plan]??9)-(order[b.plan]??9))
-             .map(p=>[p.plan, p.title || p.plan]);
-}
-function grantList(){
-  const keys = planRows().map(p=>p.plan);
-  return ['none', ...keys.filter(k=>k!=='none' && k!=='banned')];
-}
-function modelPlanKeys(){
-  return planRows().map(p=>p.plan).filter(k=>!['none','admin','banned','local','pro'].includes(k));
-}
-
 const NAV = [
   ['overview','Обзор','M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 8h6V4h-6z'],
   ['devices','Устройства','M4 5h16v10H4zM9 20h6M12 15v5'],
   ['codes','Коды','M5 11h14v9H5zM8 11V8a4 4 0 018 0v3'],
   ['models','Нейросети','M12 3a9 9 0 100 18 9 9 0 000-18zM12 8a4 4 0 100 8 4 4 0 000-8z'],
+  ['avatars','3D-модели','M12 4a4 4 0 100 8 4 4 0 000-8zM5 21c1-4 3.6-6 7-6s6 2 7 6'],
   ['plans','Тарифы','M4 6h16M4 12h16M4 18h10'],
   ['settings','Настройки','M12 9a3 3 0 100 6 3 3 0 000-6zM19 12l2-1-1-3-2 .5-1.5-1.5.5-2-3-1-1 2h-2l-1-2-3 1 .5 2L5.5 8 3.5 8.5l-1 3 2 1v2l-2 1 1 3 2-.5L7 20.5l-.5 2 3 1 1-2h2l1 2 3-1-.5-2 1.5-1.5 2 .5 1-3-2-1z'],
   ['prompts','Промпты','M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h5'],
@@ -277,7 +255,8 @@ const NAV = [
   ['logs','Журнал','M4 5h16v14H4zM8 9h8M8 13h8M8 17h5']
 ];
 const TITLES = {overview:'Обзор',devices:'Устройства',codes:'Коды подписки',models:'Каталог нейросетей',
-  plans:'Тарифы',settings:'Настройки сервера',prompts:'Промпты персонажей',notices:'Объявления',logs:'Журнал и тревоги'};
+  avatars:'3D-модели персонажей',plans:'Тарифы',settings:'Настройки сервера',prompts:'Промпты персонажей',
+  notices:'Объявления',logs:'Журнал и тревоги'};
 
 /* ============================ сеть ============================ */
 async function api(action, payload){
@@ -287,7 +266,18 @@ async function api(action, payload){
     body: JSON.stringify(Object.assign({action}, payload||{}))
   });
   const t = await r.text();
-  let j = null; try { j = JSON.parse(t); } catch(e){}
+  let j=null; try{ j=JSON.parse(t); }catch(e){}
+  if(!r.ok || (j && j.error)) throw new Error((j && j.error) || ('HTTP '+r.status+' '+t.slice(0,180)));
+  return j;
+}
+async function apiAv(action, payload){
+  const r = await fetch(S.url.replace(/\/+$/,'') + '/functions/v1/synq-avatars', {
+    method:'POST',
+    headers:{'Content-Type':'application/json','x-admin-pass':S.pass},
+    body: JSON.stringify(Object.assign({action}, payload||{}))
+  });
+  const t = await r.text();
+  let j=null; try{ j=JSON.parse(t); }catch(e){}
   if(!r.ok || (j && j.error)) throw new Error((j && j.error) || ('HTTP '+r.status+' '+t.slice(0,180)));
   return j;
 }
@@ -306,12 +296,6 @@ async function run(fn, okMsg){
   finally{ S.busy=false; }
 }
 
-/* модалка открывается ТОЛЬКО классом .on */
-function openModal(html){ $('#modalCard').innerHTML=html; $('#modal').classList.add('on'); }
-function closeModal(){ $('#modal').classList.remove('on'); $('#modalCard').innerHTML=''; }
-$('#modal').addEventListener('click', e=>{ if(e.target.id==='modal') closeModal(); });
-document.addEventListener('keydown', e=>{ if(e.key==='Escape' && $('#modal').classList.contains('on')) closeModal(); });
-
 /* ============================ вход ============================ */
 $('#gateForm').addEventListener('submit', async e=>{
   e.preventDefault();
@@ -321,17 +305,16 @@ $('#gateForm').addEventListener('submit', async e=>{
   S.url=url; S.pass=pass;
   const b=$('#gBtn'); b.disabled=true; b.innerHTML='<span class="spin"></span>';
   try{
-    const o = await api('overview');
-    S.data.overview = o;
-    try{ const p = await api('plans'); PLANS_DB = Array.isArray(p) ? p : []; }catch(e){ PLANS_DB = []; }
+    const o=await api('overview');
+    S.data.overview=o;
+    try{ const p=await api('plans'); PLANS_DB=Array.isArray(p)?p:[]; }catch(e){ PLANS_DB=[]; }
     if($('#gRemember').checked) sessionStorage.setItem('synq_admin', JSON.stringify({url,pass}));
-    $('#gate').classList.remove('on');
-    $('#app').classList.add('on');
-    $('#vHost').textContent = url.replace(/^https?:\/\//,'');
+    document.getElementById('gate').style.display='none';
+    $('#app').hidden=false;
+    $('#vHost').textContent=url.replace(/^https?:\/\//,'');
     buildNav(); paintBalance(o.balance); go('overview');
-    if(!PLANS_DB.length) toast('Тарифы не пришли с сервера — показан запасной список','bad');
   }catch(err){
-    $('#gErr').textContent = err.message || 'Не удалось войти.';
+    $('#gErr').textContent=err.message||'Не удалось войти.';
     S.pass='';
   }finally{ b.disabled=false; b.textContent='Войти'; }
 });
@@ -361,7 +344,7 @@ function paintBalance(b){
 async function go(view, force){
   S.view=view; $('#vTitle').textContent=TITLES[view]||view;
   $('#nav').querySelectorAll('.nav-i').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
-  if(!force && S.data[view] && view!=='codes'){ render(); return; }
+  if(!force && S.data[view] && view!=='codes' && view!=='avatars'){ render(); return; }
   $('#wrap').innerHTML='<div class="empty"><span class="spin"></span></div>';
   try{
     if(view==='overview'){ S.data.overview=await api('overview'); S.data.alerts=await api('alerts'); paintBalance(S.data.overview.balance); }
@@ -373,6 +356,10 @@ async function go(view, force){
     else if(view==='models'){
       try{ const p=await api('plans'); PLANS_DB=Array.isArray(p)?p:PLANS_DB; }catch(e){}
       S.data.models=await api('models');
+    }
+    else if(view==='avatars'){
+      const r=await apiAv('list');
+      S.data.avatars=Array.isArray(r.models)?r.models:[];
     }
     else if(view==='plans'){ S.data.plans=await api('plans'); PLANS_DB=Array.isArray(S.data.plans)?S.data.plans:PLANS_DB; }
     else if(view==='settings') S.data.settings=await api('settings');
@@ -389,8 +376,8 @@ function render(){
   const v=S.view;
   $('#wrap').innerHTML =
     v==='overview'?vOverview(): v==='devices'?vDevices(): v==='codes'?vCodes():
-    v==='models'?vModels(): v==='plans'?vPlans(): v==='settings'?vSettings():
-    v==='prompts'?vPrompts(): v==='notices'?vNotices(): vLogs();
+    v==='models'?vModels(): v==='avatars'?vAvatars(): v==='plans'?vPlans():
+    v==='settings'?vSettings(): v==='prompts'?vPrompts(): v==='notices'?vNotices(): vLogs();
   bind();
 }
 
@@ -403,22 +390,18 @@ function vOverview(){
   const o=S.data.overview||{}, s=o.summary||{}, b=o.balance||{}, al=S.data.alerts||[];
   const spent=Number(b.spent)||0, bal=Number(b.balance)||0;
   const pct = bal>0 ? Math.min(100, spent/bal*100) : 100;
-  const list = planRows().map(p=>chip(p.plan)).join(' ');
   return '<div class="grid g-stats">'+
     stat('Устройств',num(o.devices),(o.online||0)+' в сети сейчас','var(--a)')+
     stat('Платных тарифов',num(s.activePaid),'триалов: '+num(s.trials),'var(--b)')+
-    stat('Траты сегодня',rub(s.todayRub),num(s.todayRequests)+' запросов','var(--mint)')+
-    stat('Траты за месяц',rub(s.monthRub),'по данным учёта','var(--amber)')+
+    stat('Траты сегодня',rub(s.todayRub),num(s.todayRequests)+' запросов','var(--ok)')+
+    stat('Траты за месяц',rub(s.monthRub),'по данным учёта','var(--am)')+
   '</div>'+
-  '<div class="sec-t">Тарифы в базе<span class="sp"></span><button class="btn ghost sm" id="reloadPlans">Обновить список</button></div>'+
-  '<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap">'+list+'</div>'+
-    '<div class="hint" style="margin-top:10px">Этот список приходит из таблицы <span class="mono">synq_plans</span> и используется во всех формах: выдача кодов, смена тарифа устройству, доступность моделей.</div></div>'+
   '<div class="sec-t">Баланс ProxyAPI</div>'+
   '<div class="grid g-2">'+
     '<div class="card">'+
       '<div class="kv"><span>Задано вручную</span><b>'+rub(bal)+'</b></div>'+
       '<div class="kv"><span>Израсходовано</span><b>'+rub(spent)+'</b></div>'+
-      '<div class="kv"><span>Остаток</span><b style="color:'+((Number(b.left)||0)<=0?'#ffb3b3':'var(--mint)')+'">'+rub(b.left)+'</b></div>'+
+      '<div class="kv"><span>Остаток</span><b style="color:'+((Number(b.left)||0)<=0?'#ffb3b3':'var(--ok)')+'">'+rub(b.left)+'</b></div>'+
       '<div class="kv"><span>Порог тревоги</span><b>'+rub(b.low)+'</b></div>'+
       '<div class="bar"><i style="width:'+pct.toFixed(1)+'%"></i></div>'+
     '</div>'+
@@ -428,7 +411,7 @@ function vOverview(){
         '<label class="field"><span>Рублей на счету</span><input class="inp mono" id="balIn" type="number" min="0" step="1" placeholder="1000"></label>'+
         '<button class="btn" id="balSet">Сохранить</button>'+
       '</div>'+
-      '<div class="hint" style="margin-top:14px">Сумму берёшь из кабинета ProxyAPI. Пока стоит 0 — сервер шлёт тревоги о пустом балансе.</div>'+
+      '<div class="note">Сумму берёшь из кабинета ProxyAPI. Пока стоит 0 — сервер шлёт тревоги о пустом балансе.</div>'+
     '</div>'+
   '</div>'+
   '<div class="sec-t">Тревоги<span class="sp"></span>'+(al.length?'<button class="btn ghost sm" id="alClear">Очистить журнал</button>':'')+'</div>'+
@@ -462,14 +445,18 @@ async function openDevice(hw){
   let d;
   try{ d=await api('device',{hwid:hw}); }catch(e){ toast(e.message,'bad'); return; }
   const dev=d.device||{}, usage=d.usage||[], lic=d.licenses||[];
-  openModal('<h3>Устройство</h3><div class="hint mono">'+esc(hw)+'</div>'+
+  const box=document.createElement('div');
+  box.style.cssText='position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:22px;background:rgba(4,6,10,.74);backdrop-filter:blur(7px)';
+  box.innerHTML='<div class="card" style="width:min(680px,100%);max-height:86vh;overflow-y:auto;padding:22px"></div>';
+  const c=box.firstChild;
+  c.innerHTML='<h3>Устройство</h3><div class="hint mono">'+esc(hw)+'</div>'+
     '<div class="kv"><span>Тариф</span><b>'+esc(dev.plan||'—')+'</b></div>'+
     '<div class="kv"><span>Действует до</span><b>'+dt(dev.plan_expires_at)+'</b></div>'+
     '<div class="kv"><span>Последний запрос</span><b>'+ago(dev.last_seen)+'</b></div>'+
     '<div class="sec-t">Сменить тариф</div>'+
     '<div class="row">'+
       '<label class="field"><span>Тариф</span><select class="inp" id="dPlan">'+
-        grantList().map(p=>'<option value="'+p+'"'+(p===dev.plan?' selected':'')+'>'+p+'</option>').join('')+
+        (PLANS_DB.length?PLANS_DB:PLANS_FALLBACK).map(p=>'<option value="'+esc(p.plan||p)+'"'+((p.plan||p)===dev.plan?' selected':'')+'>'+esc(p.plan||p)+'</option>').join('')+
       '</select></label>'+
       '<label class="field" style="max-width:120px"><span>Дней</span><input class="inp mono" id="dDays" type="number" value="30" min="1"></label>'+
       '<button class="btn" id="dGrant">Выдать</button>'+
@@ -491,75 +478,74 @@ async function openDevice(hw){
       '<div class="sp"></div><button class="btn ghost" id="dClose">Закрыть</button>'+
     '</div>'+
     '<div class="sec-t">Коды этого устройства</div>'+
-    (lic.length?lic.map(l=>'<div class="code-box"><b>'+esc(l.code)+'</b>'+chip(l.plan)+'<span class="mono" style="color:var(--muted)">'+dt(l.redeemed_at)+'</span></div>').join(''):'<div class="hint">Кодов нет.</div>')+
+    (lic.length?lic.map(l=>'<div class="kv" style="font-family:var(--mono)"><span>'+esc(l.code)+'</span><b>'+chip(l.plan)+'</b></div>').join(''):'<div class="hint">Кодов нет.</div>')+
     '<div class="sec-t">Последние операции</div>'+
     (usage.length?'<div class="tbl" style="max-height:230px"><table><thead><tr><th>Когда</th><th>Тип</th><th>Модель</th><th>Ед.</th><th>₽</th></tr></thead><tbody>'+
       usage.slice(0,40).map(u=>'<tr><td class="mono">'+dt(u.created_at)+'</td><td>'+esc(u.kind)+'</td><td>'+esc(u.model||'—')+'</td><td class="mono">'+num(u.tokens)+'</td><td class="mono">'+(Number(u.cost_rub)||0).toFixed(4)+'</td></tr>').join('')+
-      '</tbody></table></div>':'<div class="hint">Операций нет.</div>'));
-
-  $('#dClose').onclick=closeModal;
-  $('#dGrant').onclick=()=>run(async()=>{
-    await api('grant',{hwid:hw,plan:$('#dPlan').value,days:Number($('#dDays').value)||30});
-    closeModal(); toast('Тариф выдан','ok'); go('devices',true);
+      '</tbody></table></div>':'<div class="hint">Операций нет.</div>');
+  document.body.appendChild(box);
+  const close=()=>box.remove();
+  box.addEventListener('click',e=>{ if(e.target===box) close(); });
+  c.querySelector('#dClose').onclick=close;
+  c.querySelector('#dGrant').onclick=()=>run(async()=>{
+    await api('grant',{hwid:hw,plan:c.querySelector('#dPlan').value,days:Number(c.querySelector('#dDays').value)||30});
+    close(); toast('Тариф выдан','ok'); go('devices',true);
   });
-  $('#dSave').onclick=()=>run(async()=>{
+  c.querySelector('#dSave').onclick=()=>run(async()=>{
     await api('device_set',{hwid:hw,fields:{
-      token_limit:Number($('#dTok').value)||0,
-      stt_seconds_limit:Number($('#dStt').value)||0,
-      tts_chars_limit:Number($('#dTts').value)||0,
-      label:$('#dLabel').value.trim()
+      token_limit:Number(c.querySelector('#dTok').value)||0,
+      stt_seconds_limit:Number(c.querySelector('#dStt').value)||0,
+      tts_chars_limit:Number(c.querySelector('#dTts').value)||0,
+      label:c.querySelector('#dLabel').value.trim()
     }});
-    closeModal(); toast('Сохранено','ok'); go('devices',true);
+    close(); toast('Сохранено','ok'); go('devices',true);
   });
-  $('#dAddBtn').onclick=()=>run(async()=>{
-    const add=Number($('#dAdd').value)||0;
+  c.querySelector('#dAddBtn').onclick=()=>run(async()=>{
+    const add=Number(c.querySelector('#dAdd').value)||0;
     if(add<=0) throw new Error('Укажите количество токенов.');
     await api('add_tokens',{hwid:hw,add:add});
-    closeModal(); toast('Добавлено '+num(add)+' токенов','ok'); go('devices',true);
+    close(); toast('Добавлено '+num(add)+' токенов','ok'); go('devices',true);
   });
-  $('#dBan').onclick=()=>run(async()=>{
+  c.querySelector('#dBan').onclick=()=>run(async()=>{
     await api('device_set',{hwid:hw,fields:{banned:!dev.banned,ban_reason:dev.banned?null:'закрыто владельцем'}});
-    closeModal(); toast(dev.banned?'Разблокировано':'Заблокировано','ok'); go('devices',true);
+    close(); toast(dev.banned?'Разблокировано':'Заблокировано','ok'); go('devices',true);
   });
 }
+const PLANS_FALLBACK=[{plan:'trial'},{plan:'light'},{plan:'standard'},{plan:'prime'},{plan:'coder'},{plan:'admin'}];
 
 /* ============================ коды ============================ */
 function visibleCodes(){ return CODES.onlyFree ? CODES.list.filter(l=>!l.hwid) : CODES.list; }
 function freeCodes(){ return CODES.list.filter(l=>!l.hwid); }
-
 function vCodes(){
-  const sale=saleList();
   const free=freeCodes().length;
+  const sale=(PLANS_DB.length?PLANS_DB.map(p=>p.plan):['light','standard','prime','coder'])
+    .filter(p=>!['none','trial','admin','banned','local','pro'].includes(p));
   return '<div class="card">'+
-    '<div class="stat-l">Выдать коды подписки</div>'+
-    '<div class="row" style="margin-top:12px">'+
+    '<div class="stat-l" style="margin-bottom:12px">Выдать коды подписки</div>'+
+    '<div class="row">'+
       '<label class="field" style="max-width:190px"><span>Тариф</span><select class="inp" id="cPlan">'+
-        (sale.length?sale:[['light','Light']]).map((p,i)=>'<option value="'+esc(p[0])+'"'+(i===0?' selected':'')+'>'+esc(p[1])+'</option>').join('')+
-      '</select></label>'+
+        sale.map(p=>'<option value="'+esc(p)+'"'+(p==='light'?' selected':'')+'>'+esc(p)+'</option>').join('')+'</select></label>'+
       '<label class="field" style="max-width:120px"><span>Дней</span><input class="inp mono" id="cDays" type="number" value="30" min="1"></label>'+
       '<label class="field" style="max-width:120px"><span>Штук</span><input class="inp mono" id="cCount" type="number" value="1" min="1" max="50"></label>'+
       '<label class="field"><span>Пометка</span><input class="inp" id="cNote" placeholder="продажа / тест"></label>'+
       '<button class="btn" id="cMake">Создать</button>'+
     '</div>'+
-    '<div class="hint" style="margin-top:10px">Список тарифов берётся из базы. Если Light не видно — нажми «Обновить тарифы».</div>'+
-    '<div id="cOut" style="margin-top:14px"></div>'+
     '<div class="row" style="margin-top:14px;align-items:center">'+
       '<button class="btn ghost sm" id="cAdmin">Код администратора</button>'+
-      '<button class="btn ghost sm" id="cReloadPlans">Обновить тарифы</button>'+
-      '<div class="hint">Админ-код одноразовый, привязывается к первому устройству.</div>'+
+      '<div class="hint">Одноразовый, привязывается к первому устройству.</div>'+
     '</div>'+
     '<div id="cErr"></div>'+
   '</div>'+
   '<div class="sec-t">Все коды<span class="sp"></span>'+
-    '<span class="hint" id="cCount2">свободных: '+free+' из '+CODES.list.length+'</span>'+
+    '<span class="hint">свободных: '+free+' из '+CODES.list.length+'</span>'+
     '<label class="check"><input type="checkbox" id="cOnlyFree"'+(CODES.onlyFree?' checked':'')+'> только свободные</label>'+
   '</div>'+
-  '<div class="bulk">'+
+  '<div class="card" style="padding:12px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">'+
     '<button class="btn ghost sm" id="cSelFree">Выделить все свободные</button>'+
     '<button class="btn ghost sm" id="cSelNone">Снять выделение</button>'+
     '<button class="btn ghost sm" id="cCopySel">Копировать выбранные</button>'+
     '<div class="sp"></div>'+
-    '<span class="cnt">выбрано: <b id="cSelCnt">0</b></span>'+
+    '<span class="hint">выбрано: <b class="mono" id="cSelCnt">0</b></span>'+
     '<button class="btn bad sm" id="cDelSel" disabled>Удалить выбранные</button>'+
   '</div>'+
   '<div id="cTbl">'+codesTable()+'</div>';
@@ -569,26 +555,25 @@ function codesTable(){
   if(!rows.length) return '<div class="card"><div class="empty">Кодов нет.</div></div>';
   const allSel = rows.length>0 && rows.every(l=>CODES.sel.has(l.code));
   return '<div class="tbl"><table><thead><tr>'+
-    '<th style="width:34px"><input type="checkbox" class="rowcheck" id="cHead"'+(allSel?' checked':'')+' title="Выделить все показанные"></th>'+
+    '<th style="width:34px"><input type="checkbox" class="rowcheck" id="cHead"'+(allSel?' checked':'')+'></th>'+
     '<th>Код</th><th>Тариф</th><th>Дней</th><th>Статус</th><th>Пометка</th><th>Создан</th><th></th>'+
     '</tr></thead><tbody>'+
     rows.map(l=>{
       const on=CODES.sel.has(l.code);
-      return '<tr class="'+(on?'sel':'')+'" data-code="'+esc(l.code)+'">'+
-        '<td><input type="checkbox" class="rowcheck cRow" data-c="'+esc(l.code)+'"'+(on?' checked':'')+'></td>'+
+      return '<tr'+(on?' style="background:rgba(76,201,255,.09)"':'')+'>'+
+        '<td><input type="checkbox" class="rowcheck cRow" data-c="'+esc(l.code)+'"'+(on?' checked':'')+' style="width:16px;height:16px;accent-color:var(--a);cursor:pointer"></td>'+
         '<td class="mono" style="letter-spacing:.03em">'+esc(l.code)+'</td>'+
         '<td>'+chip(l.plan)+'</td><td class="mono">'+(l.days||0)+'</td>'+
         '<td>'+(l.hwid?'<span class="chip c-none">занят</span>':'<span class="chip c-trial">свободен</span>')+'</td>'+
         '<td>'+esc(l.note||'—')+'</td><td class="mono">'+dt(l.created_at)+'</td>'+
         '<td style="white-space:nowrap"><button class="btn ghost sm cp" data-c="'+esc(l.code)+'">Копировать</button>'+
-        (l.hwid?'':' <button class="btn bad sm del1" data-c="'+esc(l.code)+'" title="Удалить без подтверждения">✕</button>')+'</td></tr>';
+        (l.hwid?'':' <button class="btn bad sm del1" data-c="'+esc(l.code)+'" title="Удалить">✕</button>')+'</td></tr>';
     }).join('')+'</tbody></table></div>';
 }
 function syncBulk(){
   const cnt=$('#cSelCnt'); if(cnt) cnt.textContent=String(CODES.sel.size);
   const del=$('#cDelSel');
   if(del){ del.disabled=CODES.sel.size===0; del.textContent=CODES.sel.size?('Удалить выбранные ('+CODES.sel.size+')'):'Удалить выбранные'; }
-  const c2=$('#cCount2'); if(c2) c2.textContent='свободных: '+freeCodes().length+' из '+CODES.list.length;
   const head=$('#cHead'); const rows=visibleCodes();
   if(head) head.checked = rows.length>0 && rows.every(l=>CODES.sel.has(l.code));
 }
@@ -600,7 +585,6 @@ function bindCodeRows(){
   document.querySelectorAll('.cRow').forEach(cb=>cb.onchange=()=>{
     const c=cb.dataset.c;
     cb.checked?CODES.sel.add(c):CODES.sel.delete(c);
-    const tr=cb.closest('tr'); if(tr) tr.classList.toggle('sel',cb.checked);
     syncBulk();
   });
   const head=$('#cHead');
@@ -630,74 +614,106 @@ async function deleteCodes(codes){
 
 /* ============================ нейросети ============================ */
 function vModels(){
-  const list=S.data.models||[];
-  return '<div class="sec-t">Каталог<span class="sp"></span><button class="btn sm" id="mNew">+ Добавить модель</button></div>'+
-    '<div class="hint" style="margin-bottom:10px">proxy_id — точный идентификатор ProxyAPI с вендором: <span class="mono">openai/gpt-6-luna</span>. Цены — рубли за миллион токенов.</div>'+
-    (list.length?'<div class="tbl"><table><thead><tr><th>id</th><th>Название</th><th>Уровень</th><th>Тарифы</th><th>proxy_id</th><th>Вход</th><th>Выход</th><th>Вкл</th></tr></thead><tbody>'+
-      list.map(m=>'<tr class="click" data-id="'+esc(m.id)+'">'+
-        '<td class="mono">'+esc(m.id)+'</td><td>'+esc(m.title)+'</td>'+
-        '<td>'+esc((TIERS.find(t=>t[0]===m.tier)||['','—'])[1])+'</td>'+
-        '<td style="white-space:normal">'+(Array.isArray(m.plans)?m.plans.map(chip).join(' '):'—')+'</td>'+
-        '<td class="mono" style="font-size:12px">'+esc(m.proxy_id)+'</td>'+
+  const d=S.data.models||{};
+  const list=d.models||[];
+  return '<div class="sec-t">Каталог моделей</div>'+
+    '<div class="hint" style="margin-bottom:10px">proxy_id — точный идентификатор из каталога провайдера. Цены — рубли за миллион токенов.</div>'+
+    (list.length?'<div class="tbl"><table><thead><tr><th>id</th><th>Название</th><th>Тарифы</th><th>Вход ₽/млн</th><th>Выход ₽/млн</th><th>Вкл</th></tr></thead><tbody>'+
+      list.map(m=>'<tr><td class="mono">'+esc(m.id)+'</td><td>'+esc(m.title||m.name||m.id)+'</td>'+
+        '<td>'+(Array.isArray(m.plans)?m.plans.map(chip).join(' '):'—')+'</td>'+
         '<td class="mono">'+(Number(m.price_in)||0)+'</td><td class="mono">'+(Number(m.price_out)||0)+'</td>'+
         '<td>'+(m.enabled?'<span class="chip c-trial">да</span>':'<span class="chip c-none">нет</span>')+'</td></tr>').join('')+
       '</tbody></table></div>':'<div class="card"><div class="empty">Каталог пуст.</div></div>');
 }
-function modelModal(m){
-  m=m||{id:'',title:'',tier:'standard',plans:[],proxy_id:'',price_in:0,price_out:0,enabled:true,sort:100};
-  const isNew=!m.id;
-  const keys=modelPlanKeys();
-  openModal('<h3>'+(isNew?'Новая модель':'Модель · '+esc(m.id))+'</h3>'+
-    '<div class="hint">id — латиница, цифры, точка, дефис; без слэша.</div>'+
-    '<div class="row">'+
-      '<label class="field"><span>id</span><input class="inp mono" id="mId" value="'+esc(m.id)+'"'+(isNew?'':' readonly')+'></label>'+
-      '<label class="field"><span>Название</span><input class="inp" id="mTitle" value="'+esc(m.title)+'"></label>'+
+
+/* ============================ 3D-модели ============================ */
+function fmtSize(b){
+  b=Number(b)||0;
+  if(b>1048576) return (b/1048576).toFixed(1)+' МБ';
+  if(b>1024) return (b/1024).toFixed(0)+' КБ';
+  return b+' Б';
+}
+function vAvatars(){
+  const list=S.data.avatars||[];
+  return '<div class="card">'+
+    '<div class="stat-l" style="margin-bottom:12px">Загрузить модель персонажа</div>'+
+    '<div class="av-drop" id="avDrop"><b>Перетащите файл сюда или кликните</b>'+
+    '<span>форматы: .vrm · .glb · .gltf · до 60 МБ — файл уходит в облако как есть, ничего переименовывать не нужно</span>'+
+    '<input type="file" id="avFile" accept=".vrm,.glb,.gltf"></div>'+
+    '<div class="row" style="margin-top:12px">'+
+      '<label class="field" style="max-width:240px"><span>Название</span><input class="inp" id="avName" placeholder="например: Юки"></label>'+
+      '<div class="field"><span>Пол персонажа</span>'+
+        '<div class="seg" id="avGender"><button data-g="female" class="on">Женский</button><button data-g="male">Мужской</button></div>'+
+      '</div>'+
     '</div>'+
-    '<div class="row" style="margin-top:10px">'+
-      '<label class="field"><span>proxy_id (с вендором)</span><input class="inp mono" id="mProxy" value="'+esc(m.proxy_id)+'" placeholder="openai/gpt-6-luna"></label>'+
-    '</div>'+
-    '<div class="row" style="margin-top:10px">'+
-      '<label class="field" style="max-width:190px"><span>Уровень</span><select class="inp" id="mTier">'+
-        TIERS.map(t=>'<option value="'+t[0]+'"'+(t[0]===m.tier?' selected':'')+'>'+t[1]+'</option>').join('')+'</select></label>'+
-      '<label class="field" style="max-width:140px"><span>Цена входа</span><input class="inp mono" id="mIn" type="number" step="0.01" value="'+(Number(m.price_in)||0)+'"></label>'+
-      '<label class="field" style="max-width:140px"><span>Цена выхода</span><input class="inp mono" id="mOut" type="number" step="0.01" value="'+(Number(m.price_out)||0)+'"></label>'+
-      '<label class="field" style="max-width:110px"><span>Порядок</span><input class="inp mono" id="mSort" type="number" value="'+(Number(m.sort)||100)+'"></label>'+
-    '</div>'+
-    '<div class="sec-t">Доступна на тарифах</div>'+
-    '<div class="plans-grid">'+keys.map(p=>
-      '<label class="plan-check"><input type="checkbox" data-p="'+esc(p)+'"'+((m.plans||[]).includes(p)?' checked':'')+'> '+chip(p)+'</label>').join('')+'</div>'+
-    '<div class="row" style="margin-top:16px;align-items:center">'+
-      '<span class="hint">Показывать пользователям</span><button class="sw'+(m.enabled?' on':'')+'" id="mEn" type="button"></button>'+
-      '<div class="sp"></div>'+
-      (isNew?'':'<button class="btn bad" id="mDel">Удалить</button>')+
-      '<button class="btn ghost" id="mCancel">Отмена</button><button class="btn" id="mSave">Сохранить</button>'+
-    '</div>');
-  let en=!!m.enabled;
-  $('#mEn').onclick=()=>{ en=!en; $('#mEn').classList.toggle('on',en); };
-  $('#mCancel').onclick=closeModal;
-  $('#mSave').onclick=()=>run(async()=>{
-    const plans=[...$('#modalCard').querySelectorAll('input[data-p]')].filter(i=>i.checked).map(i=>i.dataset.p);
-    await api('model_set',{
-      id:$('#mId').value.trim().toLowerCase(), title:$('#mTitle').value.trim(),
-      tier:$('#mTier').value, plans:plans, proxy_id:$('#mProxy').value.trim(),
-      price_in:Number($('#mIn').value)||0, price_out:Number($('#mOut').value)||0,
-      sort:Number($('#mSort').value)||100, enabled:en
+    '<div class="bar" id="avBar" style="display:none"><i style="width:0%"></i></div>'+
+    '<div id="avStatus" style="min-height:18px;font-size:12.5px;color:var(--muted);margin-top:8px"></div>'+
+    '<div class="note">Модель попадает в публичное хранилище проекта. Приложение подхватывает её автоматически — '+
+    'вкладка «Персонаж» в Настройках программы покажет загруженную модель вместо запасной.</div>'+
+  '</div>'+
+  '<div class="sec-t">Модели на сервере <span class="chip mono">'+list.length+'</span><span class="sp"></span>'+
+    '<button class="btn ghost sm" id="avRefresh">Обновить</button></div>'+
+  (list.length?'<div class="tbl"><table><thead><tr><th>Название</th><th>Пол</th><th>Размер</th><th>Загружена</th><th>Ссылка</th><th>Активна</th><th></th></tr></thead><tbody>'+
+    list.map(m=>'<tr>'+
+      '<td><b>'+esc(m.name)+'</b>'+(m.note?'<div class="hint">'+esc(m.note)+'</div>':'')+'</td>'+
+      '<td>'+(m.gender==='male'?'♂ мужской':'♀ женский')+'</td>'+
+      '<td class="mono">'+fmtSize(m.size)+'</td>'+
+      '<td class="mono">'+esc(m.url?m.url.split('/').pop():'—')+'</td>'+
+      '<td class="mono" style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(m.url||'—')+'</td>'+
+      '<td><button class="sw'+(m.enabled===false?'':' on')+'" data-avt="'+esc(m.id)+'" data-ave="'+(m.enabled===false?0:1)+'"></button></td>'+
+      '<td style="white-space:nowrap">'+
+        '<button class="btn ghost sm avc" data-u="'+encodeURIComponent(m.url||'')+'">Копировать</button> '+
+        '<button class="btn bad sm avd" data-id="'+esc(m.id)+'">✕</button></td>'+
+    '</tr>').join('')+'</tbody></table></div>'
+  :'<div class="card"><div class="empty">Моделей пока нет — загрузите первую выше.</div></div>');
+}
+let AV_GENDER='female';
+async function avatarUpload(file){
+  const st=$('#avStatus'), bar=$('#avBar'), fill=bar?bar.querySelector('i'):null;
+  const say=(m,kind)=>{ if(st){ st.textContent=m; st.style.color=kind==='bad'?'#ffb3b3':kind==='ok'?'var(--ok)':'var(--muted)'; } };
+  if(!file) return;
+  if(!/\.(vrm|glb|gltf)$/i.test(file.name)){ say('Нужен файл .vrm, .glb или .gltf','bad'); return; }
+  if(file.size>60*1048576){ say('Файл больше 60 МБ — уменьшите модель','bad'); return; }
+  try{
+    if(bar) bar.style.display=''; if(fill) fill.style.width='8%';
+    say('Получаю разрешение на загрузку…');
+    const sign=await apiAv('sign',{fileName:file.name,size:file.size});
+    if(fill) fill.style.width='25%';
+    say('Загружаю файл в облако ('+fmtSize(file.size)+')…');
+    const up=await fetch(sign.uploadUrl,{
+      method:'PUT',
+      headers:{'Content-Type':'application/octet-stream','x-upsert':'false'},
+      body:file
     });
-    closeModal(); toast('Модель сохранена','ok'); go('models',true);
-  });
-  if(!isNew) $('#mDel').onclick=()=>run(async()=>{
-    await api('model_del',{id:m.id}); closeModal(); toast('Модель удалена','ok'); go('models',true);
-  });
+    if(!up.ok){
+      const t=await up.text();
+      throw new Error('хранилище ответило '+up.status+': '+t.slice(0,160));
+    }
+    if(fill) fill.style.width='80%';
+    say('Регистрирую модель…');
+    const name=($('#avName').value.trim()||file.name.replace(/\.(vrm|glb|gltf)$/i,''));
+    await apiAv('register',{name:name,gender:AV_GENDER,path:sign.path,url:sign.publicUrl,size:file.size});
+    if(fill) fill.style.width='100%';
+    say('Готово. Модель доступна клиентам.','ok');
+    toast('Модель загружена: '+name,'ok');
+    setTimeout(()=>{ if(bar) bar.style.display='none'; if(fill) fill.style.width='0%'; },900);
+    go('avatars',true);
+  }catch(e){
+    if(bar) bar.style.display='none';
+    say('Ошибка: '+e.message,'bad');
+    toast(e.message,'bad');
+  }
 }
 
 /* ============================ тарифы ============================ */
 function vPlans(){
   const list=S.data.plans||[];
-  const col=p=>p==='coder'?'amber':p==='prime'||p==='pro'?'b':p==='trial'?'mint':p==='light'?'lime':'a';
-  return '<div class="hint" style="margin-bottom:12px">Лимиты — на период. Ноль означает «без лимита». Озвучка доступна, если символы озвучки больше нуля.</div>'+
+  const col=p=>p==='coder'?'am':p==='prime'||p==='pro'?'b':p==='trial'?'ok':p==='light'?'li':'a';
+  return '<div class="hint" style="margin-bottom:12px">Лимиты — на период. Ноль означает «без лимита».</div>'+
     '<div class="grid g-2">'+list.map(p=>
       '<div class="card acc" style="--cc:var(--'+col(p.plan)+')">'+
-        '<div style="display:flex;align-items:center;gap:9px;margin-bottom:12px">'+chip(p.plan)+'<b>'+esc(p.title||p.plan)+'</b></div>'+
+        '<div style="display:flex;align-items:center;gap:9px;margin-bottom:12px">'+chip(p.plan)+'<b>'+esc(p.title||p.plan)+'</b>'+
+        (p.user_visible===false?'<span class="chip c-none">скрыт у юзеров</span>':'')+'</div>'+
         '<label class="field"><span>Название</span><input class="inp" data-f="title" data-p="'+esc(p.plan)+'" value="'+esc(p.title||'')+'"></label>'+
         '<div class="row">'+
           '<label class="field"><span>Токены</span><input class="inp mono" data-f="token_limit" data-p="'+esc(p.plan)+'" type="number" value="'+(Number(p.token_limit)||0)+'"></label>'+
@@ -708,6 +724,7 @@ function vPlans(){
           '<label class="field" style="max-width:120px"><span>Цена ₽</span><input class="inp mono" data-f="price_rub" data-p="'+esc(p.plan)+'" type="number" value="'+(Number(p.price_rub)||0)+'"></label>'+
           '<label class="field" style="max-width:110px"><span>Дней</span><input class="inp mono" data-f="days" data-p="'+esc(p.plan)+'" type="number" value="'+(Number(p.days)||30)+'"></label>'+
         '</div>'+
+        '<label class="check" style="margin-top:10px"><input type="checkbox" data-f="user_visible" data-p="'+esc(p.plan)+'"'+(p.user_visible===false?'':' checked')+'> показывать пользователям</label>'+
         '<button class="btn wide plan-save" data-p="'+esc(p.plan)+'" style="margin-top:12px">Сохранить</button>'+
       '</div>').join('')+'</div>';
 }
@@ -737,7 +754,7 @@ function vSettings(){
         '<div class="hint" style="margin:7px 0 12px">'+SET_INFO[k]+'</div>'+
         (isSw
           ? '<div class="row" style="align-items:center"><button class="sw'+(on?' on':'')+' set-sw" data-k="'+k+'" type="button"></button><span class="hint">'+(on?'включено':'выключено')+'</span></div>'
-          : '<div class="row"><label class="field"><input class="inp mono set-in" data-k="'+k+'" value="'+esc(map[k])+'"></label><button class="btn set-save" data-k="'+k+'">Сохранить</button></div>')+
+          : '<div class="row"><label class="field" style="margin:0"><input class="inp mono set-in" data-k="'+k+'" value="'+esc(map[k])+'"></label><button class="btn set-save" data-k="'+k+'">Сохранить</button></div>')+
       '</div>';
     }).join('')+'</div>';
 }
@@ -753,7 +770,7 @@ function vPrompts(){
           '<span class="hint">обновлён '+dt(p.updated_at)+'</span></div>'+
         '<textarea class="inp pr-text" data-k="'+esc(p.key)+'">'+esc(p.text)+'</textarea>'+
         '<div class="row" style="margin-top:10px;align-items:flex-end">'+
-          '<label class="field" style="max-width:180px"><span>temperature</span>'+
+          '<label class="field" style="max-width:180px;margin:0"><span>temperature</span>'+
           '<input class="inp mono pr-temp" data-k="'+esc(p.key)+'" type="number" step="0.1" min="0" max="2" value="'+(p.temperature==null?'':p.temperature)+'"></label>'+
           '<button class="btn pr-save" data-k="'+esc(p.key)+'">Сохранить</button>'+
         '</div>'+
@@ -763,10 +780,9 @@ function vPrompts(){
 /* ============================ объявления ============================ */
 function vNotices(){
   const list=S.data.notices||[];
-  const targets=['all',...planRows().map(p=>p.plan)];
+  const targets=['all',...((PLANS_DB.length?PLANS_DB.map(p=>p.plan):[]))];
   return '<div class="card">'+
-    '<div class="stat-l">Новое объявление</div>'+
-    '<div class="hint" style="margin:7px 0 12px">Показывается в приложении один раз. Адресат: <span class="mono">all</span>, тариф или HWID.</div>'+
+    '<div class="stat-l" style="margin-bottom:12px">Новое объявление</div>'+
     '<label class="field"><span>Текст</span><textarea class="inp" id="nText" style="min-height:90px;font-family:var(--body);font-size:13.5px" placeholder="Light уже доступен — 5 млн токенов за 250 ₽"></textarea></label>'+
     '<div class="row">'+
       '<label class="field" style="max-width:240px"><span>Кому</span><input class="inp mono" id="nTarget" value="all" list="tgList">'+
@@ -806,11 +822,6 @@ function bind(){
   const v=S.view;
 
   if(v==='overview'){
-    const rp=$('#reloadPlans');
-    if(rp) rp.onclick=()=>run(async()=>{
-      const p=await api('plans'); PLANS_DB=Array.isArray(p)?p:[];
-      render(); toast('Тарифы обновлены: '+PLANS_DB.length,'ok');
-    });
     const bs=$('#balSet');
     if(bs) bs.onclick=()=>run(async()=>{
       const rubv=Number($('#balIn').value);
@@ -829,10 +840,6 @@ function bind(){
   }
 
   if(v==='codes'){
-    $('#cReloadPlans').onclick=()=>run(async()=>{
-      const p=await api('plans'); PLANS_DB=Array.isArray(p)?p:[];
-      render(); toast('Тарифы обновлены','ok');
-    });
     $('#cMake').onclick=async()=>{
       const btn=$('#cMake'); btn.disabled=true; $('#cErr').innerHTML='';
       try{
@@ -841,29 +848,29 @@ function bind(){
           count:Number($('#cCount').value)||1, note:$('#cNote').value.trim()
         });
         const codes=r.codes||[];
+        $('#cErr').innerHTML='<div style="font-size:13px;line-height:2">'+codes.map(c=>
+          '<span class="mono">'+esc(c)+'</span> ').join('')+
+          '<button class="btn ghost sm" id="cAll">Копировать все</button></div>';
+        $('#cAll').onclick=()=>copy(codes.join('\n'),'Скопированы все коды');
         const lr=await api('licenses',{limit:500}); CODES.list=Array.isArray(lr)?lr:[];
         codes.forEach(c=>CODES.sel.add(c));
-        render();
-        $('#cOut').innerHTML=codes.map(c=>'<div class="code-box"><b>'+esc(c)+'</b>'+
-          '<button class="btn ghost sm cp2" data-c="'+esc(c)+'">Копировать</button></div>').join('')+
-          (codes.length>1?'<button class="btn ghost sm" id="cAll">Копировать все</button>':'');
-        document.querySelectorAll('.cp2').forEach(b=>b.onclick=()=>copy(b.dataset.c,'Код скопирован'));
-        const all=$('#cAll'); if(all) all.onclick=()=>copy(codes.join('\n'),'Скопированы все коды');
+        refreshCodesUI();
         toast('Создано кодов: '+codes.length,'ok');
-      }catch(e){ showCodeError(e.message); }
-      finally{ const b=$('#cMake'); if(b) b.disabled=false; }
+      }catch(e){ $('#cErr').innerHTML='<span style="color:#ffb3b3">'+esc(e.message)+'</span>'; }
+      finally{ btn.disabled=false; }
     };
     $('#cAdmin').onclick=async()=>{
       const btn=$('#cAdmin'); btn.disabled=true; $('#cErr').innerHTML='';
       try{
         const r=await api('make_admin_code',{note:'из пульта'});
+        $('#cErr').innerHTML='<span class="mono" style="font-size:14px">'+esc(r.code)+'</span> '+
+          '<button class="btn ghost sm" id="cpAdm">Копировать</button>';
+        $('#cpAdm').onclick=()=>copy(r.code,'Код администратора скопирован');
         const lr=await api('licenses',{limit:500}); CODES.list=Array.isArray(lr)?lr:[];
         refreshCodesUI();
-        $('#cOut').innerHTML='<div class="code-box"><b>'+esc(r.code)+'</b><button class="btn ghost sm" id="cpAdm">Копировать</button></div>';
-        $('#cpAdm').onclick=()=>copy(r.code,'Код администратора скопирован');
         toast('Код администратора создан','ok');
-      }catch(e){ showCodeError(e.message); }
-      finally{ const b=$('#cAdmin'); if(b) b.disabled=false; }
+      }catch(e){ $('#cErr').innerHTML='<span style="color:#ffb3b3">'+esc(e.message)+'</span>'; }
+      finally{ btn.disabled=false; }
     };
     $('#cOnlyFree').onchange=e=>{ CODES.onlyFree=e.target.checked; refreshCodesUI(); };
     $('#cSelFree').onclick=()=>{ freeCodes().forEach(l=>CODES.sel.add(l.code)); refreshCodesUI(); };
@@ -876,10 +883,34 @@ function bind(){
     refreshCodesUI();
   }
 
-  if(v==='models'){
-    $('#mNew').onclick=()=>modelModal(null);
-    $('#wrap').querySelectorAll('tr[data-id]').forEach(tr=>tr.onclick=()=>{
-      const m=(S.data.models||[]).find(x=>x.id===tr.dataset.id); if(m) modelModal(m);
+  if(v==='avatars'){
+    const drop=$('#avDrop'), fi=$('#avFile');
+    if(drop&&fi){
+      drop.onclick=()=>fi.click();
+      fi.onchange=()=>{ avatarUpload(fi.files[0]); fi.value=''; };
+      ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{ e.preventDefault(); drop.classList.add('over'); }));
+      ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{ e.preventDefault(); drop.classList.remove('over'); }));
+      drop.addEventListener('drop',e=>{
+        const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+        if(f) avatarUpload(f);
+      });
+    }
+    const g=$('#avGender');
+    if(g) g.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+      g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on'); AV_GENDER=b.dataset.g;
+    });
+    const rf=$('#avRefresh'); if(rf) rf.onclick=()=>go('avatars',true);
+    document.querySelectorAll('[data-avt]').forEach(b=>b.onclick=async()=>{
+      const on=!b.classList.contains('on');
+      try{ await apiAv('toggle',{id:b.dataset.avt,enabled:on}); b.classList.toggle('on',on); }
+      catch(e){ toast(e.message,'bad'); }
+    });
+    document.querySelectorAll('.avc').forEach(b=>b.onclick=()=>copy(decodeURIComponent(b.dataset.u),'Ссылка скопирована'));
+    document.querySelectorAll('.avd').forEach(b=>b.onclick=async()=>{
+      if(!confirm('Удалить модель?')) return;
+      try{ await apiAv('del',{id:b.dataset.id}); toast('Модель удалена','ok'); go('avatars',true); }
+      catch(e){ toast(e.message,'bad'); }
     });
   }
 
@@ -887,7 +918,8 @@ function bind(){
     $('#wrap').querySelectorAll('.plan-save').forEach(b=>b.onclick=()=>run(async()=>{
       const p=b.dataset.p, body={plan:p};
       $('#wrap').querySelectorAll('[data-p="'+p+'"][data-f]').forEach(i=>{
-        body[i.dataset.f] = i.dataset.f==='title' ? i.value.trim() : Number(i.value)||0;
+        if(i.type==='checkbox') body[i.dataset.f]=i.checked;
+        else body[i.dataset.f]= i.dataset.f==='title' ? i.value.trim() : Number(i.value)||0;
       });
       await api('plan_set',body); toast('Тариф '+p+' сохранён','ok'); go('plans',true);
     }));
@@ -897,7 +929,7 @@ function bind(){
     $('#wrap').querySelectorAll('.set-sw').forEach(sw=>sw.onclick=()=>run(async()=>{
       const on=!sw.classList.contains('on');
       await api('set_setting',{key:sw.dataset.k,value:on?'on':'off'});
-      sw.classList.toggle('on',on); sw.nextElementSibling.textContent=on?'включено':'выключено';
+      sw.classList.toggle('on',on); sw.parentElement.querySelector('.hint').textContent=on?'включено':'выключено';
       toast(sw.dataset.k+' → '+(on?'on':'off'),'ok');
     }));
     $('#wrap').querySelectorAll('.set-save').forEach(b=>b.onclick=()=>run(async()=>{
@@ -939,25 +971,16 @@ function bind(){
     $('#logKind').onchange=()=>run(async()=>{ S.data.logs=await api('logs',{limit:150,kind:$('#logKind').value}); render(); });
   }
 }
-
-function showCodeError(msg){
-  const box=$('#cErr'); if(!box) return;
-  const missing=/synq_make_admin_code|PGRST202|404/i.test(msg||'');
-  box.innerHTML='<div class="errbox"><b>Не получилось.</b> '+esc(msg||'')+
-    (missing?'<br><br>В базе нет функции <span class="mono">synq_make_admin_code</span>. Выполни в SQL Editor:'+
-      '<pre>drop function if exists public.synq_make_admin_code(text);\n\ncreate or replace function public.synq_make_admin_code(p_note text default \'admin\')\nreturns text language plpgsql security definer set search_path=public as $fn$\ndeclare c text; ch text := \'ABCDEFGHJKLMNPQRSTUVWXYZ23456789\'; g int; k int;\nbegin\n  loop\n    c := \'SYNQ\';\n    for g in 1..4 loop\n      c := c || \'-\';\n      for k in 1..4 loop c := c || substr(ch, 1+floor(random()*length(ch))::int, 1); end loop;\n    end loop;\n    exit when not exists (select 1 from public.synq_licenses where code=c);\n  end loop;\n  insert into public.synq_licenses(code,plan,days,note,created_at)\n  values (c,\'admin\',36500,coalesce(nullif(p_note,\'\'),\'admin\'),now());\n  return c;\nend $fn$;\n\ngrant execute on function public.synq_make_admin_code(text) to anon, authenticated, service_role;</pre>':'')+
-    '</div>';
-  toast(msg||'Ошибка','bad');
-}
 async function clearAlerts(){
   await run(async()=>{ await api('alerts_clear'); S.data.alerts=[]; render(); toast('Журнал тревог очищен','ok'); });
 }
 function copy(text,msg){
   const done=()=>toast(msg||'Скопировано','ok');
-  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done).catch(fallback); }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done).catch(()=>fallback()); }
   else fallback();
   function fallback(){
-    const a=document.createElement('textarea'); a.value=text; a.style.position='fixed'; a.style.opacity='0';
+    const a=document.createElement('textarea'); a.value=text;
+    a.style.position='fixed'; a.style.opacity='0';
     document.body.appendChild(a); a.select();
     try{ document.execCommand('copy'); done(); }catch(e){ toast('Не удалось скопировать','bad'); }
     a.remove();
