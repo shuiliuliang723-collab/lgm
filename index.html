@@ -180,6 +180,112 @@ header{flex-wrap:wrap;gap:9px;padding:11px 14px}
 table{font-size:12px;min-width:640px}
 .inp{font-size:16px}
 }
+
+/* ---------- SYNQ admin refresh: compact dashboard, model analytics, mobile ---------- */
+.stat-v{font-size:25px;margin-top:5px}
+.g-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.g-stats .card{padding:14px 15px}
+.g-stats .stat-l{font-size:10px;letter-spacing:.08em}
+.g-stats .stat-s{font-size:11.5px}
+.overview-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.overview-kicker{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em}
+.overview-title{font:700 19px var(--disp);margin-top:3px}
+.period-select{width:auto;min-width:118px;padding:8px 34px 8px 11px;font-size:12.5px}
+.analytics-grid{display:grid;grid-template-columns:minmax(230px,.78fr) minmax(0,1.5fr);gap:14px;align-items:stretch}
+.analytics-card{min-width:0}
+.donut-layout{display:flex;align-items:center;justify-content:center;gap:20px;min-height:230px;flex-wrap:wrap}
+.donut{width:178px;height:178px;border-radius:50%;position:relative;flex:none;display:grid;place-items:center;background:conic-gradient(#283342 0 100%)}
+.donut:after{content:"";position:absolute;inset:23px;border-radius:50%;background:#0b1018;border:1px solid rgba(255,255,255,.07)}
+.donut-hole{position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center}
+.donut-total{font:600 19px var(--mono);letter-spacing:-.04em}
+.donut-label{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+.donut-legend{display:flex;flex-direction:column;gap:10px;min-width:125px;flex:1}
+.legend-row{display:flex;align-items:center;gap:8px;font-size:12px;min-width:0}
+.legend-dot{width:9px;height:9px;border-radius:3px;flex:none}
+.legend-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;color:var(--muted)}
+.legend-val{font:600 11px var(--mono);white-space:nowrap}
+.model-usage-list{display:flex;flex-direction:column;gap:13px}
+.model-usage-row{display:grid;grid-template-columns:minmax(120px,1fr) auto;gap:5px 12px;align-items:center}
+.model-usage-name{font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.model-usage-meta{font:11px var(--mono);color:var(--muted);white-space:nowrap}
+.model-usage-track{grid-column:1/-1;height:7px;border-radius:99px;background:rgba(255,255,255,.075);overflow:hidden}
+.model-usage-track i{display:block;height:100%;border-radius:99px;min-width:2px}
+.analytics-foot{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)}
+.analytics-foot b{color:var(--text);font:600 12px var(--mono)}
+.model-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.model-form-grid .field{min-width:0}
+.model-flags{display:flex;gap:16px;flex-wrap:wrap;padding:9px 0 13px}
+.model-flags .check{color:var(--text);font-size:12px}
+.model-toolbar{display:flex;align-items:center;gap:9px;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.model-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:11px}
+.model-card{border:1px solid var(--line);border-radius:13px;padding:14px;background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.012));min-width:0}
+.model-card.disabled{opacity:.64}
+.model-card-head{display:flex;align-items:flex-start;gap:10px}
+.model-card-title{font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.model-card-id{font:11px var(--mono);color:var(--muted);overflow-wrap:anywhere;margin-top:3px}
+.model-card-status{margin-left:auto;flex:none}
+.model-card-info{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.model-card-info div{background:rgba(255,255,255,.035);border-radius:9px;padding:8px;min-width:0}
+.model-card-info span{display:block;color:var(--dim);font-size:10px;text-transform:uppercase;letter-spacing:.06em}
+.model-card-info b{display:block;font:600 11.5px var(--mono);margin-top:3px;overflow-wrap:anywhere}
+.model-card-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.model-card-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px;padding-top:11px;border-top:1px solid var(--line)}
+.model-card-actions .btn{flex:1;min-width:76px}
+.model-empty-hint{padding:18px;border:1px dashed var(--line2);border-radius:12px;color:var(--muted);font-size:12.5px}
+#modelSearch{max-width:290px}
+.tbl{overscroll-behavior-x:contain}
+@media(max-width:1100px){
+  .g-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .analytics-grid{grid-template-columns:1fr}
+  .donut-layout{justify-content:flex-start}
+}
+@media(max-width:640px){
+  body{font-size:13px}
+  #rail{gap:7px;padding:7px 9px}
+  .railBrand{display:none}
+  nav{width:100%;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  .nav-i{padding:8px 11px;border:1px solid transparent;white-space:nowrap}
+  .nav-i.on{border-color:rgba(76,201,255,.2)}
+  .nav-i.on:before{display:none}
+  header{position:sticky;top:0;z-index:18;background:rgba(8,13,22,.94);backdrop-filter:blur(14px)}
+  header h2{font-size:15px}
+  header .host{font-size:10px;max-width:45vw;overflow:hidden;text-overflow:ellipsis}
+  #view{padding:11px}
+  .wrap{width:100%}
+  .g-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .g-stats .card{padding:12px}
+  .stat-v{font-size:21px}
+  .stat-l{font-size:9.5px}
+  .stat-s{font-size:10.5px}
+  .g-2{grid-template-columns:1fr}
+  .analytics-card{padding:13px}
+  .donut-layout{min-height:0;gap:14px}
+  .donut{width:145px;height:145px}
+  .donut:after{inset:19px}
+  .donut-total{font-size:16px}
+  .donut-legend{min-width:115px}
+  .model-usage-row{grid-template-columns:minmax(0,1fr) auto}
+  .model-grid{grid-template-columns:1fr}
+  .model-form-grid{grid-template-columns:1fr}
+  .model-form-grid .field{margin-bottom:10px}
+  .model-flags{gap:10px;flex-direction:column}
+  .model-toolbar{align-items:stretch}
+  #modelSearch{max-width:none;width:100%}
+  .model-card{padding:12px}
+  .model-card-actions .btn{min-width:calc(50% - 5px)}
+  .sec-t{font-size:13px;margin:19px 0 9px}
+  .card{padding:14px}
+  .row{gap:7px}
+  .row .field{width:100%}
+  .period-select{width:100%}
+  .overview-top{align-items:stretch}
+  .overview-top .field{width:100%}
+  .tbl{max-width:calc(100vw - 22px)}
+  table{min-width:620px}
+  .toast{max-width:calc(100vw - 28px);font-size:12px}
+}
+
 </style>
 </head>
 <body>
@@ -328,10 +434,24 @@ p.innerHTML='остаток <b>'+rub(left)+'</b>';
 async function go(view, force){
 S.view=view; $('#vTitle').textContent=TITLES[view]||view;
 $('#nav').querySelectorAll('.nav-i').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
-if(!force && S.data[view] && view!=='codes' && view!=='avatars' && view!=='models'){ render(); return; }
+if(!force && S.data[view] && view!=='overview' && view!=='codes' && view!=='avatars' && view!=='models'){ render(); return; }
 $('#wrap').innerHTML='<div class="empty"><span class="spin"></span></div>';
 try{
-if(view==='overview'){ S.data.overview=await api('overview'); S.data.alerts=await api('alerts'); paintBalance(S.data.overview.balance); }
+if(view==='overview'){
+  S.data.overview=await api('overview');
+  S.data.alerts=await api('alerts');
+  paintBalance(S.data.overview.balance);
+  const days=Number(S.data.modelUsageDays)||30;
+  try{
+    const usage=await api('model_usage',{days});
+    S.data.modelUsage=Array.isArray(usage.models)?usage.models:[];
+    S.data.modelUsageDays=Number(usage.days)||days;
+    S.data.modelUsageError='';
+  }catch(usageError){
+    S.data.modelUsage=[];
+    S.data.modelUsageError=usageError.message||String(usageError);
+  }
+}
 else if(view==='devices') S.data.devices=await api('devices',{q:'',limit:300});
 else if(view==='codes'){
 try{ const p=await api('plans'); PLANS_DB=Array.isArray(p)?p:PLANS_DB; }catch(e){}
@@ -368,38 +488,82 @@ function stat(label,value,sub,color){
 return '<div class="card acc" style="--cc:'+(color||'var(--a)')+'"><div class="stat-l">'+label+'</div>'+
 '<div class="stat-v">'+value+'</div>'+(sub?'<div class="stat-s">'+sub+'</div>':'')+'</div>';
 }
+const MODEL_COLORS=['#4cc9ff','#c9a3ff','#5eead4','#ffb347','#b6ff3d','#ff4fa3','#9d7bff','#7dd3fc'];
+function moneyShort(v){
+  const n=Number(v)||0;
+  if(n>=1000) return (n/1000).toFixed(1).replace('.',',')+' тыс. ₽';
+  return rub(n);
+}
+function modelUsageView(){
+  const rows=Array.isArray(S.data.modelUsage)?S.data.modelUsage:[];
+  const days=Number(S.data.modelUsageDays)||30;
+  const total=rows.reduce((a,x)=>a+(Number(x.cost_rub)||0),0);
+  const requests=rows.reduce((a,x)=>a+(Number(x.requests)||0),0);
+  const tokens=rows.reduce((a,x)=>a+(Number(x.tokens)||0),0);
+  if(!rows.length){
+    return '<div class="card analytics-card"><div class="overview-top"><div><div class="overview-kicker">Использование моделей</div><div class="overview-title">Расход по нейросетям</div></div>'+
+      '<select class="inp period-select" id="usageDays"><option value="7"'+(days===7?' selected':'')+'>7 дней</option><option value="30"'+(days===30?' selected':'')+'>30 дней</option><option value="90"'+(days===90?' selected':'')+'>90 дней</option><option value="365"'+(days===365?' selected':'')+'>365 дней</option></select></div>'+
+      (S.data.modelUsageError?'<div class="model-empty-hint">Не удалось загрузить аналитику: '+esc(S.data.modelUsageError)+'</div>':'<div class="model-empty-hint">За выбранный период операций с указанием модели пока нет.</div>')+
+      '<div class="analytics-foot"><span>Запросы <b>0</b></span><span>Токены <b>0</b></span><span>Расход <b>'+rub(0)+'</b></span></div></div>';
+  }
+  let cursor=0;
+  const stops=rows.map((r,i)=>{
+    const pct=total>0?Math.max(0,Number(r.cost_rub)||0)/total*100:100/rows.length;
+    const from=cursor; cursor+=pct;
+    return MODEL_COLORS[i%MODEL_COLORS.length]+' '+from.toFixed(2)+'% '+cursor.toFixed(2)+'%';
+  });
+  const donut='conic-gradient('+stops.join(',')+')';
+  const legend=rows.slice(0,8).map((r,i)=>{
+    const share=total>0?(Number(r.cost_rub)||0)/total*100:100/rows.length;
+    return '<div class="legend-row"><i class="legend-dot" style="background:'+MODEL_COLORS[i%MODEL_COLORS.length]+'"></i>'+
+      '<span class="legend-name" title="'+esc(r.model)+'">'+esc(r.model)+'</span><b class="legend-val">'+share.toFixed(1).replace('.',',')+'%</b></div>';
+  }).join('');
+  const bars=rows.map((r,i)=>{
+    const cost=Number(r.cost_rub)||0, share=total>0?cost/total*100:0;
+    return '<div class="model-usage-row"><div class="model-usage-name" title="'+esc(r.model)+'">'+esc(r.model)+'</div>'+
+      '<div class="model-usage-meta">'+rub(cost)+' · '+num(r.requests)+' зап.</div>'+
+      '<div class="model-usage-track"><i style="width:'+Math.max(cost>0?1:0,share).toFixed(2)+'%;background:'+MODEL_COLORS[i%MODEL_COLORS.length]+'"></i></div></div>';
+  }).join('');
+  return '<div class="card analytics-card"><div class="overview-top"><div><div class="overview-kicker">Использование моделей</div><div class="overview-title">Расход по нейросетям</div></div>'+
+    '<select class="inp period-select" id="usageDays"><option value="7"'+(days===7?' selected':'')+'>7 дней</option><option value="30"'+(days===30?' selected':'')+'>30 дней</option><option value="90"'+(days===90?' selected':'')+'>90 дней</option><option value="365"'+(days===365?' selected':'')+'>365 дней</option></select></div>'+
+    '<div class="analytics-grid"><div class="donut-layout"><div class="donut" style="background:'+donut+'"><div class="donut-hole"><b class="donut-total">'+moneyShort(total)+'</b><span class="donut-label">всего</span></div></div>'+
+    '<div class="donut-legend">'+legend+'</div></div><div class="model-usage-list">'+bars+'</div></div>'+
+    '<div class="analytics-foot"><span>Запросы <b>'+num(requests)+'</b></span><span>Токены <b>'+num(tokens)+'</b></span><span>Расход <b>'+rub(total)+'</b></span><span>Период <b>'+days+' дн.</b></span></div></div>';
+}
 function vOverview(){
-const o=S.data.overview||{}, s=o.summary||{}, b=o.balance||{}, al=S.data.alerts||[];
-const spent=Number(b.spent)||0, bal=Number(b.balance)||0;
-const pct = bal>0 ? Math.min(100, spent/bal*100) : 100;
-return '<div class="grid g-stats">'+
-stat('Устройств',num(o.devices),(o.online||0)+' в сети сейчас','var(--a)')+
-stat('Платных тарифов',num(s.activePaid),'триалов: '+num(s.trials),'var(--b)')+
-stat('Траты сегодня',rub(s.todayRub),num(s.todayRequests)+' запросов','var(--ok)')+
-stat('Траты за месяц',rub(s.monthRub),'по данным учёта','var(--am)')+
-'</div>'+
-'<div class="sec-t">Баланс ProxyAPI</div>'+
-'<div class="grid g-2">'+
-'<div class="card">'+
-'<div class="kv"><span>Задано вручную</span><b>'+rub(bal)+'</b></div>'+
-'<div class="kv"><span>Израсходовано</span><b>'+rub(spent)+'</b></div>'+
-'<div class="kv"><span>Остаток</span><b style="color:'+((Number(b.left)||0)<=0?'#ffb3b3':'var(--ok)')+'">'+rub(b.left)+'</b></div>'+
-'<div class="kv"><span>Порог тревоги</span><b>'+rub(b.low)+'</b></div>'+
-'<div class="bar"><i style="width:'+pct.toFixed(1)+'%"></i></div>'+
-'</div>'+
-'<div class="card">'+
-'<div class="stat-l">Поставить остаток</div>'+
-'<div class="row" style="margin-top:12px">'+
-'<label class="field"><span>Рублей на счету</span><input class="inp mono" id="balIn" type="number" min="0" step="1" placeholder="1000"></label>'+
-'<button class="btn" id="balSet">Сохранить</button>'+
-'</div>'+
-'<div class="note">Сумму берёшь из кабинета ProxyAPI. Пока стоит 0 — сервер шлёт тревоги о пустом балансе.</div>'+
-'</div>'+
-'</div>'+
-'<div class="sec-t">Тревоги<span class="sp"></span>'+(al.length?'<button class="btn ghost sm" id="alClear">Очистить журнал</button>':'')+'</div>'+
-(al.length ? '<div class="tbl"><table><thead><tr><th>Когда</th><th>Тип</th><th>Сообщение</th></tr></thead><tbody>'+
-al.slice(0,20).map(a=>'<tr><td class="mono">'+dt(a.created_at)+'</td><td><span class="chip">'+esc(a.kind)+'</span></td><td>'+esc(a.message)+'</td></tr>').join('')+
-'</tbody></table></div>' : '<div class="card"><div class="empty">Тревог нет.</div></div>');
+ const o=S.data.overview||{}, s=o.summary||{}, b=o.balance||{}, al=S.data.alerts||[];
+ const spent=Number(b.spent)||0, bal=Number(b.balance)||0;
+ const pct=bal>0?Math.min(100,spent/bal*100):100;
+ return '<div class="overview-top"><div><div class="overview-kicker">Панель управления</div><div class="overview-title">Состояние SYNQ</div></div>'+
+   '<span class="pill">Обновлено <b>'+dt(new Date().toISOString())+'</b></span></div>'+
+   '<div class="grid g-stats">'+
+   stat('Устройства',num(o.devices),(o.online||0)+' сейчас в сети','var(--a)')+
+   stat('Платные тарифы',num(s.activePaid),'триалов: '+num(s.trials),'var(--b)')+
+   stat('Расход сегодня',rub(s.todayRub),num(s.todayRequests)+' запросов','var(--ok)')+
+   stat('Расход за месяц',rub(s.monthRub),'по данным учёта','var(--am)')+
+   '</div>'+
+   '<div class="sec-t">Аналитика использования</div>'+modelUsageView()+
+   '<div class="sec-t">Баланс ProxyAPI</div>'+
+   '<div class="grid g-2">'+
+   '<div class="card">'+
+   '<div class="kv"><span>Задано вручную</span><b>'+rub(bal)+'</b></div>'+
+   '<div class="kv"><span>Израсходовано</span><b>'+rub(spent)+'</b></div>'+
+   '<div class="kv"><span>Остаток</span><b style="color:'+((Number(b.left)||0)<=0?'#ffb3b3':'var(--ok)')+'">'+rub(b.left)+'</b></div>'+
+   '<div class="kv"><span>Порог тревоги</span><b>'+rub(b.low)+'</b></div>'+
+   '<div class="bar"><i style="width:'+pct.toFixed(1)+'%"></i></div>'+
+   '</div>'+
+   '<div class="card">'+
+   '<div class="stat-l">Обновить остаток ProxyAPI</div>'+
+   '<div class="row" style="margin-top:12px">'+
+   '<label class="field"><span>Рублей на счету</span><input class="inp mono" id="balIn" type="number" min="0" step="1" placeholder="1000"></label>'+
+   '<button class="btn" id="balSet">Сохранить</button>'+
+   '</div>'+
+   '<div class="note">Значение сверяется с кабинетом ProxyAPI и хранится в серверных настройках SYNQ.</div>'+
+   '</div></div>'+
+   '<div class="sec-t">Тревоги<span class="sp"></span>'+(al.length?'<button class="btn ghost sm" id="alClear">Очистить журнал</button>':'')+'</div>'+
+   (al.length?'<div class="tbl"><table><thead><tr><th>Когда</th><th>Тип</th><th>Сообщение</th></tr></thead><tbody>'+
+   al.slice(0,20).map(a=>'<tr><td class="mono">'+dt(a.created_at)+'</td><td><span class="chip">'+esc(a.kind)+'</span></td><td>'+esc(a.message)+'</td></tr>').join('')+
+   '</tbody></table></div>':'<div class="card"><div class="empty">Тревог нет.</div></div>');
 }
 function vDevices(){
 const raw=S.data.devices;
@@ -589,35 +753,65 @@ refreshCodesUI();
 if(fail) toast('Удалено '+ok+', не удалось '+fail+': '+lastErr,'bad');
 else toast(ok===1?'Код удалён':'Удалено кодов: '+ok,'ok');
 }
+let MODEL_EDIT_ID=null;
+function modelPlansOptions(selected){
+ const d=S.data.models||{}, plans=Array.isArray(d.plans)?d.plans:[];
+ return plans.map(p=>'<option value="'+esc(p)+'"'+(selected.includes(p)?' selected':'')+'>'+esc(p)+'</option>').join('');
+}
 function vModels(){
-const d=S.data.models||{};
-const list=d.models||[];
-return '<div class="card">'+
-'<div class="stat-l" style="margin-bottom:12px">Добавить нейросеть в каталог</div>'+
-'<div class="row">'+
-'<label class="field"><span>ID модели (из провайдера)</span><input class="inp mono" id="mId" placeholder="gpt-4o-mini"></label>'+
-'<label class="field"><span>Название</span><input class="inp" id="mTitle" placeholder="GPT-4o Mini"></label>'+
-'</div>'+
-'<div class="row" style="margin-top:10px">'+
-'<label class="field" style="max-width:140px"><span>Вход ₽/млн</span><input class="inp mono" id="mPriceIn" type="number" value="0"></label>'+
-'<label class="field" style="max-width:140px"><span>Выход ₽/млн</span><input class="inp mono" id="mPriceOut" type="number" value="0"></label>'+
-'<label class="field"><span>Тарифы (через запятую)</span><input class="inp" id="mPlans" value="light,standard,prime"></label>'+
-'</div>'+
-'<div class="row" style="margin-top:10px">'+
-'<button class="btn" id="mAdd">Добавить</button>'+
-'<div class="hint" style="align-self:center">Модель сразу станет доступна клиентам.</div>'+
-'</div>'+
-'<div id="mErr"></div>'+
-'</div>'+
-'<div class="sec-t">Каталог нейросетей</div>'+
-'<div class="hint" style="margin-bottom:10px">proxy_id — точный идентификатор из каталога провайдера. Цены — рубли за миллион токенов.</div>'+
-(list.length?'<div class="tbl"><table><thead><tr><th>id</th><th>Название</th><th>Тарифы</th><th>Вход ₽/млн</th><th>Выход ₽/млн</th><th>Вкл</th><th></th></tr></thead><tbody>'+
-list.map(m=>'<tr><td class="mono">'+esc(m.id)+'</td><td>'+esc(m.title||m.name||m.id)+'</td>'+
-'<td>'+(Array.isArray(m.plans)?m.plans.map(chip).join(' '):'—')+'</td>'+
-'<td class="mono">'+(Number(m.price_in)||0)+'</td><td class="mono">'+(Number(m.price_out)||0)+'</td>'+
-'<td><button class="sw'+(m.enabled!==false?' on':'')+' m-sw" data-id="'+esc(m.id)+'" data-e="'+(m.enabled!==false?1:0)+'"></button></td>'+
-'<td><button class="btn bad sm m-del" data-id="'+esc(m.id)+'">✕</button></td></tr>').join('')+
-'</tbody></table></div>':'<div class="card"><div class="empty">Каталог пуст.</div></div>');
+ const d=S.data.models||{}, list=Array.isArray(d.models)?d.models:[];
+ const editing=MODEL_EDIT_ID?list.find(m=>m.id===MODEL_EDIT_ID):null;
+ const m=editing||{};
+ const selectedPlans=Array.isArray(m.plans)?m.plans:['light','standard','prime'];
+ const planOptions=modelPlansOptions(selectedPlans);
+ const formTitle=editing?'Редактировать модель':'Добавить нейросеть в каталог';
+ const submitLabel=editing?'Сохранить изменения':'Добавить модель';
+ const cards=list.map(x=>{
+   const enabled=x.enabled!==false;
+   const flags=[
+     x.supports_tools?'<span class="chip c-standard">Tool Calling</span>':'',
+     x.supports_vision?'<span class="chip c-prime">Vision</span>':'',
+     x.agent_enabled?'<span class="chip c-light">Для агента</span>':''
+   ].join('');
+   return '<article class="model-card'+(enabled?'':' disabled')+'">'+
+     '<div class="model-card-head"><div style="min-width:0;flex:1"><div class="model-card-title">'+esc(x.title||x.id)+'</div>'+
+     '<div class="model-card-id">'+esc(x.id)+'</div><div class="model-card-id">ProxyAPI: '+esc(x.proxy_id||'не указан')+'</div></div>'+
+     '<span class="chip model-card-status '+(enabled?'c-trial':'c-none')+'">'+(enabled?'Включена':'Выключена')+'</span></div>'+
+     '<div class="model-card-info"><div><span>Цена входа / млн</span><b>'+rub(x.price_in)+'</b></div>'+
+     '<div><span>Цена выхода / млн</span><b>'+rub(x.price_out)+'</b></div>'+
+     '<div><span>Уровень</span><b>'+esc(x.tier||'standard')+'</b></div>'+
+     '<div><span>Сортировка</span><b>'+num(x.sort||0)+'</b></div></div>'+
+     '<div class="model-card-tags">'+(Array.isArray(x.plans)?x.plans.map(chip).join(' '):'')+flags+'</div>'+
+     '<div class="model-card-actions">'+
+     '<button class="btn ghost sm m-edit" data-id="'+esc(x.id)+'">Изменить</button>'+
+     '<button class="btn ghost sm m-sw" data-id="'+esc(x.id)+'" data-enabled="'+(enabled?'1':'0')+'">'+(enabled?'Выключить':'Включить')+'</button>'+
+     '<button class="btn bad sm m-del" data-id="'+esc(x.id)+'">Удалить</button>'+
+     '</div></article>';
+ }).join('');
+ return '<div class="card"><div class="model-toolbar"><div><div class="stat-l">Каталог моделей</div><div style="font:700 18px var(--disp);margin-top:3px">'+formTitle+'</div></div>'+
+   (editing?'<button class="btn ghost sm" id="mCancel">Отмена</button>':'<span class="pill">'+num(list.length)+' моделей</span>')+'</div>'+
+   '<div class="model-form-grid">'+
+   '<label class="field"><span>Внутренний ID SYNQ</span><input class="inp mono" id="mId" maxlength="40" placeholder="minimax-m31-flash" value="'+esc(m.id||'')+'"'+(editing?' readonly':'')+'></label>'+
+   '<label class="field"><span>Название модели</span><input class="inp" id="mTitle" maxlength="80" placeholder="MiniMax M3.1 Flash" value="'+esc(m.title||'')+'"></label>'+
+   '<label class="field"><span>Точный ID ProxyAPI</span><input class="inp mono" id="mProxy" maxlength="120" placeholder="minimax/minimax-m3.1-flash" value="'+esc(m.proxy_id||'')+'"></label>'+
+   '<label class="field"><span>Уровень</span><select class="inp" id="mTier">'+
+   ['light','standard','smart','max','alt'].map(t=>'<option value="'+t+'"'+((m.tier||'standard')===t?' selected':'')+'>'+t+'</option>').join('')+'</select></label>'+
+   '<label class="field"><span>Цена входа, ₽ / млн токенов</span><input class="inp mono" id="mPriceIn" type="number" min="0" step="0.0001" value="'+(Number(m.price_in)||0)+'"></label>'+
+   '<label class="field"><span>Цена выхода, ₽ / млн токенов</span><input class="inp mono" id="mPriceOut" type="number" min="0" step="0.0001" value="'+(Number(m.price_out)||0)+'"></label>'+
+   '<label class="field"><span>Тарифы (можно выбрать несколько)</span><select class="inp" id="mPlans" multiple size="4">'+planOptions+'</select></label>'+
+   '<label class="field"><span>Порядок отображения</span><input class="inp mono" id="mSort" type="number" step="1" value="'+(Number(m.sort)||100)+'"></label>'+
+   '</div>'+
+   '<div class="model-flags">'+
+   '<label class="check"><input type="checkbox" id="mTools"'+(m.supports_tools?' checked':'')+'> Поддерживает Tool Calling</label>'+
+   '<label class="check"><input type="checkbox" id="mVision"'+(m.supports_vision?' checked':'')+'> Поддерживает Vision</label>'+
+   '<label class="check"><input type="checkbox" id="mAgent"'+(m.agent_enabled?' checked':'')+'> Разрешить для агента</label>'+
+   '</div>'+
+   '<label class="field"><span>Примечание (необязательно)</span><input class="inp" id="mNote" maxlength="300" value="'+esc(m.note||'')+'" placeholder="Комментарий для администратора"></label>'+
+   '<div class="row" style="align-items:center"><button class="btn" id="mSave">'+submitLabel+'</button>'+
+   '<span class="hint">Выключение не удаляет модель и сохраняет все её параметры.</span></div>'+
+   '<div class="err" id="mErr"></div></div>'+
+   '<div class="sec-t">Список моделей <span class="sp"></span><input class="inp" id="modelSearch" placeholder="Поиск по названию или ID" aria-label="Поиск модели"></div>'+
+   (cards?'<div class="model-grid" id="modelGrid">'+cards+'</div>':'<div class="model-empty-hint">Моделей пока нет. Добавь первую модель в форму выше.</div>');
 }
 function fmtSize(b){
 b=Number(b)||0;
@@ -799,6 +993,15 @@ const r=await api('balance_set',{rub:rubv});
 S.data.overview.balance=r.balance; paintBalance(r.balance);
 S.data.alerts=await api('alerts'); render(); toast('Баланс обновлён','ok');
 });
+const usageDays=$('#usageDays');
+if(usageDays) usageDays.onchange=()=>run(async()=>{
+ const days=Number(usageDays.value)||30;
+ const r=await api('model_usage',{days});
+ S.data.modelUsage=Array.isArray(r.models)?r.models:[];
+ S.data.modelUsageDays=Number(r.days)||days;
+ S.data.modelUsageError='';
+ render();
+});
 const ac=$('#alClear'); if(ac) ac.onclick=clearAlerts;
 }
 if(v==='devices'){
@@ -850,32 +1053,76 @@ $('#cDelSel').onclick=()=>deleteCodes([...CODES.sel]);
 refreshCodesUI();
 }
 if(v==='models'){
-$('#mAdd').onclick=()=>run(async()=>{
-const id=$('#mId').value.trim();
-if(!id) throw new Error('Укажите ID модели.');
-const plans=($('#mPlans').value||'light,standard,prime').split(',').map(p=>p.trim()).filter(Boolean);
-await api('model_add',{
-id:id,
-title:$('#mTitle').value.trim()||id,
-price_in:Number($('#mPriceIn').value)||0,
-price_out:Number($('#mPriceOut').value)||0,
-plans:plans,
-enabled:true
-});
-toast('Модель '+id+' добавлена','ok');
-go('models',true);
-});
-document.querySelectorAll('.m-sw').forEach(sw=>sw.onclick=()=>run(async()=>{
-const on=!sw.classList.contains('on');
-await api('model_set',{id:sw.dataset.id,enabled:on});
-sw.classList.toggle('on',on);
-toast(on?'Модель включена':'Модель выключена','ok');
-}));
-document.querySelectorAll('.m-del').forEach(b=>b.onclick=async()=>{
-if(!confirm('Удалить модель из каталога?'))return;
-try{ await api('model_del',{id:b.dataset.id}); toast('Удалено','ok'); go('models',true); }
-catch(e){ toast(e.message,'bad'); }
-});
+ const selectedPlanValues=()=>Array.from($('#mPlans').selectedOptions).map(o=>o.value);
+ const collectModel=()=>({
+   id:$('#mId').value.trim().toLowerCase(),
+   title:$('#mTitle').value.trim(),
+   proxy_id:$('#mProxy').value.trim(),
+   tier:$('#mTier').value,
+   plans:selectedPlanValues(),
+   price_in:Number($('#mPriceIn').value)||0,
+   price_out:Number($('#mPriceOut').value)||0,
+   sort:Number($('#mSort').value)||100,
+   supports_tools:$('#mTools').checked,
+   supports_vision:$('#mVision').checked,
+   agent_enabled:$('#mAgent').checked,
+   note:$('#mNote').value.trim(),
+   enabled:true
+ });
+ const saveBtn=$('#mSave');
+ if(saveBtn) saveBtn.onclick=()=>run(async()=>{
+   const payload=collectModel();
+   if(!payload.id) throw new Error('Укажите внутренний ID SYNQ.');
+   if(!/^[a-z0-9._-]{2,40}$/.test(payload.id)) throw new Error('ID: 2–40 символов, латиница, цифры, точка, дефис или подчёркивание.');
+   if(!payload.title) payload.title=payload.id;
+   if(!payload.proxy_id) throw new Error('Укажите точный идентификатор ProxyAPI.');
+   if(!payload.plans.length) throw new Error('Выберите хотя бы один тариф.');
+   if(!MODEL_EDIT_ID){
+     await api('model_add',payload);
+     toast('Модель '+payload.id+' добавлена','ok');
+   }else{
+     delete payload.enabled;
+     await api('model_set',payload);
+     toast('Модель '+payload.id+' обновлена','ok');
+   }
+   MODEL_EDIT_ID=null;
+   S.data.models=await api('models');
+   render();
+ });
+ const cancel=$('#mCancel');
+ if(cancel) cancel.onclick=()=>{MODEL_EDIT_ID=null;render();};
+ document.querySelectorAll('.m-edit').forEach(btn=>btn.onclick=()=>{
+   MODEL_EDIT_ID=btn.dataset.id;
+   render();
+   const form=$('#mId');
+   if(form) form.scrollIntoView({behavior:'smooth',block:'center'});
+ });
+ document.querySelectorAll('.m-sw').forEach(btn=>btn.onclick=()=>run(async()=>{
+   const enabled=btn.dataset.enabled!=='1';
+   await api('model_toggle',{id:btn.dataset.id,enabled});
+   const r=await api('models');
+   S.data.models=r;
+   MODEL_EDIT_ID=null;
+   render();
+   toast(enabled?'Модель включена — она снова появится в доступных тарифах':'Модель выключена — она скрыта у пользователей','ok');
+ }));
+ document.querySelectorAll('.m-del').forEach(btn=>btn.onclick=async()=>{
+   if(!confirm('Удалить модель из каталога? Это действие нельзя отменить.'))return;
+   try{
+     await api('model_del',{id:btn.dataset.id});
+     if(MODEL_EDIT_ID===btn.dataset.id) MODEL_EDIT_ID=null;
+     S.data.models=await api('models');
+     render();
+     toast('Модель удалена','ok');
+   }catch(e){toast(e.message,'bad');}
+ });
+ const search=$('#modelSearch');
+ if(search) search.oninput=()=>{
+   const q=search.value.trim().toLowerCase();
+   document.querySelectorAll('.model-card').forEach(card=>{
+     card.style.display=card.textContent.toLowerCase().includes(q)?'':'none';
+   });
+ };
 }
 if(v==='avatars'){
 const drop=$('#avDrop'), fi=$('#avFile');
