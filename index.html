@@ -286,6 +286,76 @@ table{font-size:12px;min-width:640px}
   .toast{max-width:calc(100vw - 28px);font-size:12px}
 }
 
+
+/* SYNQ unified design system — applied consistently to every existing section */
+:root{--surface-1:rgba(17,23,34,.92);--surface-2:rgba(21,29,43,.78);--surface-3:rgba(255,255,255,.045);--focus:rgba(76,201,255,.18);--shadow:0 12px 34px rgba(0,0,0,.24)}
+body{background-color:#080b11;color:var(--text);font-feature-settings:'ss01' on}
+#rail{background:linear-gradient(180deg,rgba(16,23,35,.97),rgba(9,13,21,.96));border-color:var(--line)}
+header{background:linear-gradient(180deg,rgba(18,26,40,.96),rgba(10,15,24,.94));border-color:var(--line)}
+.card,.gate-card,.model-card,.nn-right,.sq-chart{border:1px solid var(--line);border-radius:16px;background:linear-gradient(155deg,rgba(255,255,255,.055),rgba(255,255,255,.018));box-shadow:0 8px 26px rgba(0,0,0,.12)}
+.card{padding:16px 17px}
+.sec-t{font-size:14px;font-weight:700;color:var(--text);letter-spacing:.01em;margin:21px 0 10px}
+.hint,.note,.stat-s{color:var(--muted)}
+.btn{border-radius:10px;min-height:36px;font-weight:650;box-shadow:none}
+.btn.ghost{background:rgba(255,255,255,.025);border-color:var(--line2);color:var(--text)}
+.btn.bad{background:rgba(255,107,107,.045)}
+.icon,.nn-x{border-radius:10px;background:rgba(255,255,255,.025);border-color:var(--line2)}
+.inp,.nn-search{background:rgba(3,7,13,.48);border:1px solid var(--line2);border-radius:10px;color:var(--text);min-height:39px}
+.inp:focus,.nn-search:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 3px var(--focus)}
+.field span{font-size:10.5px;letter-spacing:.08em;color:var(--muted);font-weight:650}
+.check{color:var(--text)}
+.pill,.chip{border-radius:999px}
+.nav-i{border-radius:10px;min-height:39px}
+.nav-i.on{background:linear-gradient(90deg,rgba(76,201,255,.15),rgba(201,163,255,.07))}
+.tbl{border-radius:13px;border-color:var(--line);background:rgba(4,8,14,.32)}
+thead th{background:#101724;color:#9aa7bc}
+tbody tr:hover{background:rgba(76,201,255,.045)}
+.sw{border-radius:999px}
+#view{scrollbar-gutter:stable}
+.analytics-card{padding:17px 18px;contain:layout style;content-visibility:auto;contain-intrinsic-size:330px}
+.analytics-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:15px}
+.period-switch{display:inline-flex;align-items:center;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.2)}
+.period-btn{border:0;border-radius:8px;padding:7px 12px;min-height:32px;background:transparent;color:var(--muted);font-size:12px;font-weight:650;transition:background .15s,color .15s}
+.period-btn:hover{color:var(--text);background:rgba(255,255,255,.055)}
+.period-btn.on{color:#06121a;background:linear-gradient(140deg,var(--a),var(--b));box-shadow:0 3px 12px rgba(76,201,255,.12)}
+.analytics-loading{display:flex;align-items:center;gap:11px;min-height:190px;justify-content:center;color:var(--muted);font-size:13px}
+.model-empty-hint{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:100px;border:1px dashed var(--line2);background:rgba(255,255,255,.018);border-radius:12px;padding:17px}
+.error-text{color:#ffb3b3}
+.analytics-foot{gap:18px;font-size:11.5px}
+.model-plan-picker{display:flex;flex-wrap:wrap;gap:7px;padding:3px 0 10px;min-height:40px}
+.model-plan-option{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid var(--line2);border-radius:10px;background:rgba(255,255,255,.025);cursor:pointer;transition:border-color .15s,background .15s;color:var(--muted);font-size:12px}
+.model-plan-option:has(input:checked){border-color:rgba(76,201,255,.55);background:rgba(76,201,255,.10);color:var(--text)}
+.model-plan-option input{width:14px;height:14px;margin:0;accent-color:var(--a)}
+.model-plan-empty{font-size:12px;color:var(--muted);padding:8px 0}
+.model-form-grid{gap:0 14px}
+.model-card{box-shadow:none}
+.model-card-actions .btn{min-height:34px}
+#modelSearch{min-height:36px}
+.toast{border-radius:12px;backdrop-filter:blur(14px)}
+@media(max-width:980px){
+  .card{padding:14px}
+  .analytics-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  #app{min-height:100dvh}
+  #rail{position:sticky;top:0;padding:7px 8px;background:rgba(8,13,22,.96);backdrop-filter:blur(14px)}
+  nav{gap:5px}
+  .nav-i{font-size:12px;min-height:35px;padding:7px 10px}
+  header{top:0;padding:10px 12px}
+  .card{border-radius:13px;padding:13px}
+  .analytics-card{padding:13px}
+  .analytics-head{align-items:flex-start}
+  .period-switch{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .period-btn{padding:7px 4px;font-size:11px}
+  .donut-layout{justify-content:center}
+  .analytics-foot{gap:9px 14px}
+  .model-empty-hint{align-items:flex-start;flex-direction:column}
+  .model-form-grid{grid-template-columns:1fr}
+  .model-plan-picker{gap:6px}
+  .model-plan-option{padding:7px 9px}
+  .tbl{width:100%}
+}
+
 </style>
 </head>
 <body>
@@ -438,18 +508,22 @@ if(!force && S.data[view] && view!=='overview' && view!=='codes' && view!=='avat
 $('#wrap').innerHTML='<div class="empty"><span class="spin"></span></div>';
 try{
 if(view==='overview'){
-  S.data.overview=await api('overview');
-  S.data.alerts=await api('alerts');
+  // Fast first paint: overview and alerts load together. Model analytics loads afterwards.
+  const pair=await Promise.all([api('overview'),api('alerts')]);
+  S.data.overview=pair[0];
+  S.data.alerts=pair[1];
   paintBalance(S.data.overview.balance);
   const days=Number(S.data.modelUsageDays)||30;
-  try{
-    const usage=await api('model_usage',{days});
-    S.data.modelUsage=Array.isArray(usage.models)?usage.models:[];
-    S.data.modelUsageDays=Number(usage.days)||days;
+  S.data.modelUsageDays=days;
+  S.data.modelUsageLoading=!MODEL_USAGE_CACHE.has(days);
+  if(MODEL_USAGE_CACHE.has(days)){
+    const cached=MODEL_USAGE_CACHE.get(days);
+    S.data.modelUsage=cached.models;
     S.data.modelUsageError='';
-  }catch(usageError){
+    S.data.modelUsageLoading=false;
+  }else{
     S.data.modelUsage=[];
-    S.data.modelUsageError=usageError.message||String(usageError);
+    S.data.modelUsageError='';
   }
 }
 else if(view==='devices') S.data.devices=await api('devices',{q:'',limit:300});
@@ -471,11 +545,16 @@ else if(view==='prompts') S.data.prompts=await api('prompts');
 else if(view==='notices') S.data.notices=await api('notices');
 else if(view==='logs'){ S.data.logs=await api('logs',{limit:150}); S.data.alerts=await api('alerts'); }
 render();
+if(view==='overview' && !MODEL_USAGE_CACHE.has(Number(S.data.modelUsageDays)||30)){
+  // Do not block the page while the aggregate query runs.
+  loadModelUsage(Number(S.data.modelUsageDays)||30);
+}
 }catch(e){
 $('#wrap').innerHTML='<div class="card"><div class="empty">'+esc(e.message)+'</div></div>';
 toast(e.message,'bad');
 }
 }
+
 function render(){
 const v=S.view;
 $('#wrap').innerHTML =
@@ -494,42 +573,92 @@ function moneyShort(v){
   if(n>=1000) return (n/1000).toFixed(1).replace('.',',')+' тыс. ₽';
   return rub(n);
 }
+const MODEL_USAGE_CACHE=new Map();
+let MODEL_USAGE_REQUEST=0;
+async function loadModelUsage(days, force){
+  const d=Math.min(365,Math.max(1,Number(days)||30));
+  S.data.modelUsageDays=d;
+  const req=++MODEL_USAGE_REQUEST;
+  if(!force && MODEL_USAGE_CACHE.has(d)){
+    const cached=MODEL_USAGE_CACHE.get(d);
+    S.data.modelUsage=cached.models;
+    S.data.modelUsageError='';
+    S.data.modelUsageLoading=false;
+    const host=$('#modelUsageHost');
+    if(host){ host.innerHTML=modelUsageView(); bindUsagePeriods(); }
+    return;
+  }
+  S.data.modelUsageLoading=true;
+  S.data.modelUsageError='';
+  const host=$('#modelUsageHost');
+  if(host){ host.innerHTML=modelUsageView(); bindUsagePeriods(); }
+  try{
+    const result=await api('model_usage',{days:d});
+    if(req!==MODEL_USAGE_REQUEST || d!==Number(S.data.modelUsageDays)) return;
+    const models=Array.isArray(result.models)?result.models:[];
+    MODEL_USAGE_CACHE.set(d,{models,at:Date.now()});
+    S.data.modelUsage=models;
+    S.data.modelUsageError='';
+  }catch(e){
+    if(req!==MODEL_USAGE_REQUEST) return;
+    S.data.modelUsage=[];
+    S.data.modelUsageError=e.message||String(e);
+  }finally{
+    if(req===MODEL_USAGE_REQUEST){
+      S.data.modelUsageLoading=false;
+      const current=$('#modelUsageHost');
+      if(current && S.view==='overview'){
+        current.innerHTML=modelUsageView();
+        bindUsagePeriods();
+      }
+    }
+  }
+}
+function bindUsagePeriods(){
+  document.querySelectorAll('.usage-period').forEach(btn=>{
+    btn.onclick=()=>{
+      const days=Number(btn.dataset.days)||30;
+      if(days===Number(S.data.modelUsageDays) && !S.data.modelUsageError) return;
+      document.querySelectorAll('.usage-period').forEach(x=>x.classList.toggle('on',x===btn));
+      loadModelUsage(days,false);
+    };
+  });
+  const retry=$('#usageRetry');
+  if(retry) retry.onclick=()=>loadModelUsage(Number(S.data.modelUsageDays)||30,true);
+}
 function modelUsageView(){
   const rows=Array.isArray(S.data.modelUsage)?S.data.modelUsage:[];
   const days=Number(S.data.modelUsageDays)||30;
+  const loading=!!S.data.modelUsageLoading;
   const total=rows.reduce((a,x)=>a+(Number(x.cost_rub)||0),0);
   const requests=rows.reduce((a,x)=>a+(Number(x.requests)||0),0);
   const tokens=rows.reduce((a,x)=>a+(Number(x.tokens)||0),0);
+  const period=[7,30,90,365].map(d=>'<button type="button" class="period-btn usage-period'+(days===d?' on':'')+'" data-days="'+d+'">'+d+' дн.</button>').join('');
+  const head='<div class="analytics-head"><div><div class="overview-kicker">Использование моделей</div><div class="overview-title">Расход по нейросетям</div></div><div class="period-switch" role="group" aria-label="Период статистики">'+period+'</div></div>';
+  if(loading){
+    return '<section class="card analytics-card">'+head+'<div class="analytics-loading"><span class="spin"></span><span>Загружаем статистику по моделям…</span></div><div class="analytics-foot"><span>Период <b>'+days+' дн.</b></span></div></section>';
+  }
   if(!rows.length){
-    return '<div class="card analytics-card"><div class="overview-top"><div><div class="overview-kicker">Использование моделей</div><div class="overview-title">Расход по нейросетям</div></div>'+
-      '<select class="inp period-select" id="usageDays"><option value="7"'+(days===7?' selected':'')+'>7 дней</option><option value="30"'+(days===30?' selected':'')+'>30 дней</option><option value="90"'+(days===90?' selected':'')+'>90 дней</option><option value="365"'+(days===365?' selected':'')+'>365 дней</option></select></div>'+
-      (S.data.modelUsageError?'<div class="model-empty-hint">Не удалось загрузить аналитику: '+esc(S.data.modelUsageError)+'</div>':'<div class="model-empty-hint">За выбранный период операций с указанием модели пока нет.</div>')+
-      '<div class="analytics-foot"><span>Запросы <b>0</b></span><span>Токены <b>0</b></span><span>Расход <b>'+rub(0)+'</b></span></div></div>';
+    return '<section class="card analytics-card">'+head+'<div class="model-empty-hint">'+(S.data.modelUsageError?'<span class="error-text">Не удалось загрузить аналитику: '+esc(S.data.modelUsageError)+'</span><button class="btn ghost sm" id="usageRetry">Повторить</button>':'За выбранный период операций с указанием модели пока нет.')+'</div><div class="analytics-foot"><span>Запросы <b>0</b></span><span>Токены <b>0</b></span><span>Расход <b>'+rub(0)+'</b></span></div></section>';
   }
   let cursor=0;
+  const shares=rows.map(r=>total>0?Math.max(0,Number(r.cost_rub)||0)/total*100:0);
   const stops=rows.map((r,i)=>{
-    const pct=total>0?Math.max(0,Number(r.cost_rub)||0)/total*100:100/rows.length;
-    const from=cursor; cursor+=pct;
+    const pct=shares[i]; const from=cursor; cursor+=pct;
     return MODEL_COLORS[i%MODEL_COLORS.length]+' '+from.toFixed(2)+'% '+cursor.toFixed(2)+'%';
   });
-  const donut='conic-gradient('+stops.join(',')+')';
-  const legend=rows.slice(0,8).map((r,i)=>{
-    const share=total>0?(Number(r.cost_rub)||0)/total*100:100/rows.length;
-    return '<div class="legend-row"><i class="legend-dot" style="background:'+MODEL_COLORS[i%MODEL_COLORS.length]+'"></i>'+
-      '<span class="legend-name" title="'+esc(r.model)+'">'+esc(r.model)+'</span><b class="legend-val">'+share.toFixed(1).replace('.',',')+'%</b></div>';
+  const donut=total>0?'conic-gradient('+stops.join(',')+')':'conic-gradient(#394354 0 100%)';
+  const legend=rows.slice(0,7).map((r,i)=>{
+    const share=shares[i];
+    return '<div class="legend-row"><i class="legend-dot" style="background:'+MODEL_COLORS[i%MODEL_COLORS.length]+'"></i><span class="legend-name" title="'+esc(r.model)+'">'+esc(r.model)+'</span><b class="legend-val">'+share.toFixed(1).replace('.',',')+'%</b></div>';
   }).join('');
   const bars=rows.map((r,i)=>{
-    const cost=Number(r.cost_rub)||0, share=total>0?cost/total*100:0;
-    return '<div class="model-usage-row"><div class="model-usage-name" title="'+esc(r.model)+'">'+esc(r.model)+'</div>'+
-      '<div class="model-usage-meta">'+rub(cost)+' · '+num(r.requests)+' зап.</div>'+
-      '<div class="model-usage-track"><i style="width:'+Math.max(cost>0?1:0,share).toFixed(2)+'%;background:'+MODEL_COLORS[i%MODEL_COLORS.length]+'"></i></div></div>';
+    const cost=Number(r.cost_rub)||0, share=shares[i];
+    return '<div class="model-usage-row"><div class="model-usage-name" title="'+esc(r.model)+'">'+esc(r.model)+'</div><div class="model-usage-meta">'+rub(cost)+' · '+num(r.requests)+' зап.</div><div class="model-usage-track"><i style="width:'+Math.max(cost>0?1:0,share).toFixed(2)+'%;background:'+MODEL_COLORS[i%MODEL_COLORS.length]+'"></i></div></div>';
   }).join('');
-  return '<div class="card analytics-card"><div class="overview-top"><div><div class="overview-kicker">Использование моделей</div><div class="overview-title">Расход по нейросетям</div></div>'+
-    '<select class="inp period-select" id="usageDays"><option value="7"'+(days===7?' selected':'')+'>7 дней</option><option value="30"'+(days===30?' selected':'')+'>30 дней</option><option value="90"'+(days===90?' selected':'')+'>90 дней</option><option value="365"'+(days===365?' selected':'')+'>365 дней</option></select></div>'+
-    '<div class="analytics-grid"><div class="donut-layout"><div class="donut" style="background:'+donut+'"><div class="donut-hole"><b class="donut-total">'+moneyShort(total)+'</b><span class="donut-label">всего</span></div></div>'+
-    '<div class="donut-legend">'+legend+'</div></div><div class="model-usage-list">'+bars+'</div></div>'+
-    '<div class="analytics-foot"><span>Запросы <b>'+num(requests)+'</b></span><span>Токены <b>'+num(tokens)+'</b></span><span>Расход <b>'+rub(total)+'</b></span><span>Период <b>'+days+' дн.</b></span></div></div>';
+  return '<section class="card analytics-card">'+head+'<div class="analytics-grid"><div class="donut-layout"><div class="donut" style="background:'+donut+'"><div class="donut-hole"><b class="donut-total">'+moneyShort(total)+'</b><span class="donut-label">всего</span></div></div><div class="donut-legend">'+legend+'</div></div><div class="model-usage-list">'+bars+'</div></div><div class="analytics-foot"><span>Запросы <b>'+num(requests)+'</b></span><span>Токены <b>'+num(tokens)+'</b></span><span>Расход <b>'+rub(total)+'</b></span><span>Период <b>'+days+' дн.</b></span></div></section>';
 }
+
 function vOverview(){
  const o=S.data.overview||{}, s=o.summary||{}, b=o.balance||{}, al=S.data.alerts||[];
  const spent=Number(b.spent)||0, bal=Number(b.balance)||0;
@@ -542,7 +671,7 @@ function vOverview(){
    stat('Расход сегодня',rub(s.todayRub),num(s.todayRequests)+' запросов','var(--ok)')+
    stat('Расход за месяц',rub(s.monthRub),'по данным учёта','var(--am)')+
    '</div>'+
-   '<div class="sec-t">Аналитика использования</div>'+modelUsageView()+
+   '<div class="sec-t">Аналитика использования</div><div id="modelUsageHost">'+modelUsageView()+'</div>'+
    '<div class="sec-t">Баланс ProxyAPI</div>'+
    '<div class="grid g-2">'+
    '<div class="card">'+
@@ -756,7 +885,8 @@ else toast(ok===1?'Код удалён':'Удалено кодов: '+ok,'ok');
 let MODEL_EDIT_ID=null;
 function modelPlansOptions(selected){
  const d=S.data.models||{}, plans=Array.isArray(d.plans)?d.plans:[];
- return plans.map(p=>'<option value="'+esc(p)+'"'+(selected.includes(p)?' selected':'')+'>'+esc(p)+'</option>').join('');
+ if(!plans.length) return '<div class="model-plan-empty">Тарифы не получены с сервера.</div>';
+ return plans.map(p=>'<label class="model-plan-option"><input type="checkbox" value="'+esc(p)+'"'+(selected.includes(p)?' checked':'')+'><span>'+esc(p)+'</span></label>').join('');
 }
 function vModels(){
  const d=S.data.models||{}, list=Array.isArray(d.models)?d.models:[];
@@ -798,7 +928,7 @@ function vModels(){
    ['light','standard','smart','max','alt'].map(t=>'<option value="'+t+'"'+((m.tier||'standard')===t?' selected':'')+'>'+t+'</option>').join('')+'</select></label>'+
    '<label class="field"><span>Цена входа, ₽ / млн токенов</span><input class="inp mono" id="mPriceIn" type="number" min="0" step="0.0001" value="'+(Number(m.price_in)||0)+'"></label>'+
    '<label class="field"><span>Цена выхода, ₽ / млн токенов</span><input class="inp mono" id="mPriceOut" type="number" min="0" step="0.0001" value="'+(Number(m.price_out)||0)+'"></label>'+
-   '<label class="field"><span>Тарифы (можно выбрать несколько)</span><select class="inp" id="mPlans" multiple size="4">'+planOptions+'</select></label>'+
+   '<label class="field"><span>Тарифы (можно выбрать несколько)</span><div class="model-plan-picker" id="mPlans">'+planOptions+'</div></label>'+
    '<label class="field"><span>Порядок отображения</span><input class="inp mono" id="mSort" type="number" step="1" value="'+(Number(m.sort)||100)+'"></label>'+
    '</div>'+
    '<div class="model-flags">'+
@@ -993,15 +1123,7 @@ const r=await api('balance_set',{rub:rubv});
 S.data.overview.balance=r.balance; paintBalance(r.balance);
 S.data.alerts=await api('alerts'); render(); toast('Баланс обновлён','ok');
 });
-const usageDays=$('#usageDays');
-if(usageDays) usageDays.onchange=()=>run(async()=>{
- const days=Number(usageDays.value)||30;
- const r=await api('model_usage',{days});
- S.data.modelUsage=Array.isArray(r.models)?r.models:[];
- S.data.modelUsageDays=Number(r.days)||days;
- S.data.modelUsageError='';
- render();
-});
+bindUsagePeriods();
 const ac=$('#alClear'); if(ac) ac.onclick=clearAlerts;
 }
 if(v==='devices'){
@@ -1053,7 +1175,7 @@ $('#cDelSel').onclick=()=>deleteCodes([...CODES.sel]);
 refreshCodesUI();
 }
 if(v==='models'){
- const selectedPlanValues=()=>Array.from($('#mPlans').selectedOptions).map(o=>o.value);
+ const selectedPlanValues=()=>Array.from($('#mPlans').querySelectorAll('input[type=checkbox]:checked')).map(o=>o.value);
  const collectModel=()=>({
    id:$('#mId').value.trim().toLowerCase(),
    title:$('#mTitle').value.trim(),
